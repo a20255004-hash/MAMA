@@ -249,51 +249,24 @@
 
 .js-efectos .rv-bloque {
   opacity: 0;
-  transform: translateY(28px);
+  translate: 0 28px;
   transition:
     opacity 700ms var(--entra) calc(var(--i, 0) * 90ms),
-    transform 700ms var(--entra) calc(var(--i, 0) * 90ms);
+    translate 700ms var(--entra) calc(var(--i, 0) * 90ms);
 }
 
 .js-efectos .rv-bloque.rv--vista {
   opacity: 1;
-  transform: none;
-}
-
-/* Anillo que acompaña al puntero (solo con ratón) --------------------------------------------- */
-
-.anillo {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 300;
-  width: 34px;
-  height: 34px;
-  border: 2px solid var(--accion);
-  border-radius: 50%;
-  pointer-events: none;
-  opacity: 0.55;
-  transition:
-    width 200ms var(--entra),
-    height 200ms var(--entra),
-    opacity 200ms var(--entra),
-    background-color 200ms var(--entra);
-}
-
-.anillo--sobre {
-  width: 62px;
-  height: 62px;
-  background: rgb(199 64 12 / 0.12);
-  opacity: 0.9;
-}
-
-.anillo--fuera {
-  opacity: 0;
+  translate: 0 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .anillo,
   .progreso-scroll {
     display: none;
   }
+}
+
+.manifiesto--vivo > .manifiesto__marco {
+  max-width: none;
+  margin-inline: 0;
 }

@@ -39,12 +39,20 @@
 - [ ] **La dueña crea su cuenta** en la app de clientes y se le da el rol de administración (se hace con una consulta a la base de datos; hace falta su correo). Después ella cambia los roles del resto del equipo desde *Equipo*.
 - [ ] Probar el recorrido completo: solicitud en la web → pedido → cotización → aprobación → compra → cuentas → entrega.
 
+## Tercera tanda: portada profesional
+
+- Menú con Quiénes somos, Formas de comprar, Cómo funciona, Nuestros compromisos y Preguntas (en el celular, menú a pantalla completa).
+- Secciones nuevas: ¿Te suena familiar?, Quiénes somos, Nuestros compromisos, Dónde llegamos, Preguntas frecuentes y Súmate; pie de página completo con el nombre gigante, enlaces legales y RUC.
+- Scroll con inercia, más efectos y la Illa 3D realista (avatar CC0 de Quaternius).
+- Se quitó el círculo que seguía al cursor, y la Illa de la esquina ya no se recorta.
+
 ## Todavía no existe (se hará por fases)
 
 - Reportes y gráficos (ventas, ganancia por mes, clientes frecuentes) y cajas por compradora.
 - Varias ciudades: la base ya está preparada (todo lleva `ciudad_id`), falta la pantalla para abrir una ciudad nueva.
 - Desactivar a una persona del equipo (hoy solo se cambia su rol).
-- Términos y condiciones, y las secciones nuevas de la web (Quiénes somos, Compromisos, Dónde llegamos, Preguntas frecuentes): necesitan tu aprobación y tus datos legales.
+- Términos y condiciones: necesitan tus datos legales y tu aprobación.
+- Testimonios de clientes en la web: se agregarán cuando haya clientes reales que acepten; no se inventan.
 - Enviar correos desde el sistema (copia de la respuesta a un reclamo, avisos): requiere un servicio de correo propio.
 
 ## Decisiones pendientes de la dueña

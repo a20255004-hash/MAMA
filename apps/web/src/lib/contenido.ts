@@ -1,4 +1,5 @@
 import type { Modalidad, Recepcion } from "@illari/db";
+import { GUIA_NUEVA } from "./textos";
 
 /**
  * Textos de la página comercial. Tono: cálido, cercano, de tú a tú, como habla
@@ -98,6 +99,7 @@ export const GUIA: Record<string, string> = {
   pasos: "Primero te paso los precios y recién ahí decides.",
   quien: "Compro como para mi casa: si no me convence, no lo llevo.",
   pedir: "Cuéntame qué necesitas y te escribo al toque.",
+  ...GUIA_NUEVA,
 };
 
 /** Ayuda de Illa para elegir la forma de comprar. */
