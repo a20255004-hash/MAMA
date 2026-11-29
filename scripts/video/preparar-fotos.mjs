@@ -35,6 +35,7 @@ const FOTOS = {
   carnes: ["carne.webp", [180, 0, 559, 415], true], //      carnicería (sin el teléfono de la esquina)
   huevos: ["huevos.webp", [0, 150, 495, 371], true], //     huevos de gallina y de codorniz
   abarrotes: ["abarrotes.png", [0, 150, 399, 299], true], // puesto de abarrotes
+  hierbas: ["hierbas.png", [0, 135, 330, 248], true], //  verduras de hoja y hierbas frescas (sin la vendedora ni carteles)
   // Solo para los videos:
   techo: ["techo.webp", null, false],
   ajos: ["ajos.png", null, false],

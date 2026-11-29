@@ -106,6 +106,7 @@ export const CINTA_FOTOS: { palabra: string; archivo: string; alt: string }[] = 
   { palabra: "Pescados", archivo: "pescados", alt: "Pescados frescos apilados en un puesto del Mercado Grau" },
   { palabra: "Huevos", archivo: "huevos", alt: "Bandejas con huevos de gallina y de codorniz en un puesto del mercado" },
   { palabra: "Abarrotes", archivo: "abarrotes", alt: "Puesto de abarrotes del Mercado Grau con granos, fideos y productos de despensa" },
+  { palabra: "Hierbas", archivo: "hierbas", alt: "Hierbas frescas y verduras de hoja en un puesto del Mercado Grau" },
   { palabra: "Mucho más", archivo: "grau", alt: "Entrada del Centro Comercial Grau, Mercado Mayorista Grau, en Tacna" },
 ];
 
@@ -138,7 +139,7 @@ export const LISTA_GRUPOS: { nombre: string; foto?: string; items: string[] }[] 
   { nombre: "Pescados", foto: "pescados", items: ["Bonito", "Pejerrey", "Pescado para ceviche", "Pescado para sudado", "Pescado para frito"] },
   { nombre: "Huevos", foto: "huevos", items: ["Huevos de gallina", "Huevos de codorniz"] },
   { nombre: "Abarrotes", foto: "abarrotes", items: ["Arroz", "Lentejas", "Frijoles", "Fideos", "Azúcar", "Aceite", "Quinua", "Harina", "Avena"] },
-  { nombre: "Hierbas", items: ["Culantro", "Perejil", "Hierbabuena", "Huacatay", "Orégano", "Albahaca"] },
+  { nombre: "Hierbas", foto: "hierbas", items: ["Culantro", "Perejil", "Hierbabuena", "Huacatay", "Orégano", "Albahaca"] },
 ];
 
 /** Lo que dice Illa según la parte de la página que se está viendo. */
