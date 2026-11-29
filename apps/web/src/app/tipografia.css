@@ -1,0 +1,76 @@
+/* Tipografía de la web: Mona Sans, como landonorris.com ---------------------------------------------
+   Titulares pesados, en mayúsculas y muy juntos; texto en peso normal. Se carga al final para
+   sobreescribir los tokens compartidos solo en la web (la app y el panel siguen con sus letras). */
+
+:root {
+  --peso-titulo: 800;
+  --apretado: -0.03em;
+  --alto-titulo: 1;
+}
+
+body {
+  font-family: var(--f-texto);
+  font-optical-sizing: auto;
+}
+
+/* Todo lo que usa la letra de títulos va un poco más ancho que lo normal y bien apretado */
+.acto__titulo,
+.titulo-2,
+.forma__nombre,
+.pasos__paso,
+.acto--dos,
+.acto--tres,
+.pasos__numero,
+.quien__cinta,
+.quien__titulo,
+.quien__bajada,
+.bienvenida__titulo,
+.manifiesto__palabras,
+.trae__palabra,
+.gigante__fila > span,
+.proposito__frase,
+.mosaico__fondo,
+.tiempo__numero {
+  font-stretch: 100%;
+}
+
+/* Titulares grandes en mayúsculas, como en la referencia */
+.acto__titulo,
+.titulo-2,
+.pasos__paso,
+.acto--dos,
+.acto--tres,
+.quien__cinta,
+.quien__titulo,
+.bienvenida__titulo,
+.manifiesto__palabras,
+.trae__palabra,
+.gigante__fila > span,
+.proposito__frase,
+.mosaico__fondo {
+  text-transform: uppercase;
+}
+
+/* Títulos medianos: pesados pero en minúsculas, para que se lean fácil */
+.dolores__lista h3,
+.somos__principios h3,
+.compromiso h3,
+.mosaico h3,
+.sumate__tarjeta h3,
+.quien__lista h3,
+.forma__nombre {
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+/* Texto corrido: peso 400 y un poco de aire; negritas más marcadas */
+p,
+li {
+  font-weight: 400;
+}
+
+strong,
+b {
+  font-weight: 700;
+}

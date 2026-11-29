@@ -32,6 +32,8 @@
      Caveat como toque a mano, solo en notas cortas y grandes (nunca en párrafos). */
   --f-titulo: var(--font-titulo), "Arial Rounded MT Bold", system-ui, sans-serif;
   --f-texto: var(--font-texto), system-ui, sans-serif;
+  /* El logo conserva siempre Fredoka (el sol está medido para esa letra), aunque la web use otra para títulos. */
+  --f-logo: var(--font-logo, var(--font-titulo)), "Arial Rounded MT Bold", system-ui, sans-serif;
   --f-mano: var(--font-mano), "Segoe Script", "Bradley Hand", cursive;
   --peso-titulo: 600;
   --apretado: -0.01em;

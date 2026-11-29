@@ -74,3 +74,21 @@
     padding-top: calc(var(--e-6) + 13rem);
   }
 }
+
+/* La bolsa real (foto de la dueña) junto al formulario: el fondo claro de la foto se funde con la página */
+.bolsa-real {
+  display: block;
+  width: min(15rem, 62%);
+  height: auto;
+  margin-top: var(--e-5);
+  mix-blend-mode: multiply;
+  transform: rotate(-5deg);
+  pointer-events: none;
+}
+
+@media (max-width: 52rem) {
+  .bolsa-real {
+    width: min(11rem, 50%);
+    margin-inline: auto 0;
+  }
+}

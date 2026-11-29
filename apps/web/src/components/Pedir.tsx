@@ -103,6 +103,16 @@ export function Pedir() {
           Déjanos tus datos y se abrirá WhatsApp con tu pedido ya escrito. Como te contamos, primero conversamos y
           recién después decides. Sin compromiso.
         </p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="bolsa-real"
+          src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/fotos/bolsa-cuadros.webp`}
+          alt="La bolsa de rafia a cuadros azules con la que se va al mercado"
+          width={900}
+          height={900}
+          loading="lazy"
+          decoding="async"
+        />
       </div>
 
       {estado.fase === "enviada" ? (

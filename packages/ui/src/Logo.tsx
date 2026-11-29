@@ -46,7 +46,7 @@ export function Logo({ className }: { className?: string }) {
       <span
         aria-hidden="true"
         style={{
-          fontFamily: "var(--f-titulo)",
+          fontFamily: "var(--f-logo, var(--f-titulo))",
           fontWeight: 600,
           letterSpacing: "-0.02em",
           lineHeight: 1.15,

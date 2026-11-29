@@ -59,6 +59,14 @@
 - **Redacción:** cada idea tiene su lugar (quién compra, permiso, precios, entrega) y las demás secciones la retoman con "como te contamos".
 - El pie de página tenía dos soles; ahora solo uno (el del logo).
 
+## Quinta tanda: letra, calidad y más fotos
+
+- **Letra de la web: Mona Sans**, la de landonorris.com (pedido de la dueña): titulares en mayúsculas pesadas, texto en peso normal. El logo sigue en Fredoka. La app de clientes y el panel no se tocaron.
+- **Fotos mejoradas**: se les quita el ruido y se agrandan con calidad hasta 1600 px (no se puede inventar detalle: las originales son pequeñas; con fotos más grandes se verán mejor). Nuevas: carnes, huevos y abarrotes (ya salen en "Hoy te traemos" y en "Arma tu lista"). Se recortaron de nuevo las de pollo, papas, frutas y pescados para no mostrar teléfonos ni caras de cerca.
+- **Videos en alta calidad**: el fondo del inicio ahora es 2K (y 720p en celulares) y el de "Nuestro propósito" es 1080p. Las fotos verticales ya no se estiran: se ven enteras sobre su propio fondo desenfocado.
+- **Bolsas**: la bolsa de Illa copia la real (cuadros azules, tres franjas de colores, asas blancas) y la foto real de la bolsa va junto al formulario de pedido.
+- **Pendiente de la dueña**: fotos de hierbas; las 5 fotos que mandó al final (puesto con verduras, pasillo con limones, Caja Tacna, entrada del Grau y puestos con globos) no llegaron como archivo; hay que volver a enviarlas.
+
 ## Todavía no existe (se hará por fases)
 
 - Reportes y gráficos (ventas, ganancia por mes, clientes frecuentes) y cajas por compradora.

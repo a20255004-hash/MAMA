@@ -52,8 +52,8 @@ function Trenza({ x, lado }: { x: number; lado: -1 | 1 }) {
 }
 
 /**
- * La bolsa de rafia a cuadros azules y blancos, la de toda la vida en el mercado (copiada de las fotos del
- * Mercado Grau), con la verdura asomando.
+ * La bolsa de rafia a cuadros azules y blancos con tres franjas de colores y asas blancas, la de toda la vida
+ * en el mercado (copiada de las fotos de la dueña), con la verdura asomando.
  */
 function BolsaAguayo({ x, y, id }: { x: number; y: number; id: string }) {
   return (
@@ -79,14 +79,22 @@ function BolsaAguayo({ x, y, id }: { x: number; y: number; id: string }) {
       {/* cuerpo tejido */}
       <g clipPath={`url(#${id}-aguayo)`}>
         <rect x="-2" y="0" width="66" height="70" fill={`url(#${id}-cuadros)`} />
-        <rect x="-2" y="0" width="7" height="70" fill="#b0507a" opacity="0.55" />
-        <rect x="55" y="0" width="7" height="70" fill="#b0507a" opacity="0.55" />
-        <path d="M0 24h60M0 42h60" stroke="#fff" strokeOpacity="0.5" strokeWidth="1.400" strokeDasharray="2 3" />
+        {/* las tres franjas de colores de la bolsa real: amarillo, rojo y negro */}
+        {[13, 27, 41].map((fx) => (
+          <g key={fx}>
+            <rect x={fx} y="0" width="7" height="70" fill="#e9cf45" />
+            <rect x={fx + 2.500} y="0" width="2" height="70" fill="#d4485c" />
+            <rect x={fx - 1.200} y="0" width="1.200" height="70" fill="#1f2a44" />
+            <rect x={fx + 7} y="0" width="1.200" height="70" fill="#1f2a44" />
+          </g>
+        ))}
+        <path d="M0 14h60" stroke="#1f56b8" strokeWidth="1.200" strokeDasharray="2 1.500" />
         <path d="M-2 70L-2 8h64v62z" fill="none" />
       </g>
       <path d="M0 8h60l-5 52a8 8 0 0 1-8 7H13a8 8 0 0 1-8-7z" fill="none" {...TRAZO} />
       {/* asas */}
-      <path d="M14 8C14-14 22-20 30-20S46-14 46 8" fill="none" stroke="#2f5497" strokeWidth="4.200" strokeLinecap="round" />
+      <path d="M14 8C14-14 22-20 30-20S46-14 46 8" fill="none" stroke={LINEA} strokeWidth="6" strokeLinecap="round" opacity="0.55" />
+      <path d="M14 8C14-14 22-20 30-20S46-14 46 8" fill="none" stroke="#fffdf6" strokeWidth="4.200" strokeLinecap="round" />
     </g>
   );
 }

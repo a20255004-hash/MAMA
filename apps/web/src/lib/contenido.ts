@@ -101,8 +101,11 @@ export const CINTA_FOTOS: { palabra: string; archivo: string; alt: string }[] = 
   { palabra: "Frutas", archivo: "frutas", alt: "Puesto del Mercado Grau con uvas, mandarinas, guayabas y otras frutas" },
   { palabra: "Verduras", archivo: "verduras", alt: "Pasillo del Mercado Grau con costales de zanahoria, tomates y cebollas" },
   { palabra: "Papas", archivo: "papas", alt: "Costales y montones de papas en un puesto del Mercado Grau" },
+  { palabra: "Carnes", archivo: "carnes", alt: "Carnicería del Mercado Grau con cortes de res colgados y sobre el mostrador" },
   { palabra: "Pollo", archivo: "pollo", alt: "Puesto de pollos del Mercado Grau, con los pollos listos sobre el mostrador" },
-  { palabra: "Pescados", archivo: "pescados", alt: "Un vendedor del mercado levanta dos pescados frescos sobre su puesto" },
+  { palabra: "Pescados", archivo: "pescados", alt: "Pescados frescos apilados en un puesto del Mercado Grau" },
+  { palabra: "Huevos", archivo: "huevos", alt: "Bandejas con huevos de gallina y de codorniz en un puesto del mercado" },
+  { palabra: "Abarrotes", archivo: "abarrotes", alt: "Puesto de abarrotes del Mercado Grau con granos, fideos y productos de despensa" },
   { palabra: "Mucho más", archivo: "grau", alt: "Entrada del Centro Comercial Grau, Mercado Mayorista Grau, en Tacna" },
 ];
 
@@ -130,11 +133,11 @@ export const LISTA_GRUPOS: { nombre: string; foto?: string; items: string[] }[] 
   { nombre: "Frutas", foto: "frutas", items: ["Palta", "Limón", "Naranja", "Plátano", "Manzana", "Uvas", "Mandarina", "Fresas", "Papaya", "Piña"] },
   { nombre: "Verduras", foto: "verduras", items: ["Tomate", "Cebolla", "Zanahoria", "Lechuga", "Choclo", "Zapallo", "Ají", "Ajo", "Vainitas", "Espinaca"] },
   { nombre: "Papas", foto: "papas", items: ["Papa blanca", "Papa amarilla", "Camote", "Yuca", "Olluco"] },
-  { nombre: "Carnes", items: ["Carne de res", "Carne molida", "Chuleta de cerdo", "Costillas", "Hígado", "Bistec"] },
+  { nombre: "Carnes", foto: "carnes", items: ["Carne de res", "Carne molida", "Chuleta de cerdo", "Costillas", "Hígado", "Bistec"] },
   { nombre: "Pollo", foto: "pollo", items: ["Pollo entero", "Pechuga", "Piernas", "Alitas", "Menudencia"] },
   { nombre: "Pescados", foto: "pescados", items: ["Bonito", "Pejerrey", "Pescado para ceviche", "Pescado para sudado", "Pescado para frito"] },
-  { nombre: "Huevos", items: ["Huevos de gallina", "Huevos de codorniz"] },
-  { nombre: "Abarrotes", items: ["Arroz", "Lentejas", "Frijoles", "Fideos", "Azúcar", "Aceite", "Quinua", "Harina", "Avena"] },
+  { nombre: "Huevos", foto: "huevos", items: ["Huevos de gallina", "Huevos de codorniz"] },
+  { nombre: "Abarrotes", foto: "abarrotes", items: ["Arroz", "Lentejas", "Frijoles", "Fideos", "Azúcar", "Aceite", "Quinua", "Harina", "Avena"] },
   { nombre: "Hierbas", items: ["Culantro", "Perejil", "Hierbabuena", "Huacatay", "Orégano", "Albahaca"] },
 ];
 

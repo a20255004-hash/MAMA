@@ -16,22 +16,27 @@ export function FondoVideo({ className }: { className?: string }) {
   const quieto = useReducedMotion() ?? false;
   const ref = useRef<HTMLVideoElement>(null);
   const [soloImagen, setSoloImagen] = useState(false);
+  // 2K en pantallas grandes con buena conexión; 720p en celulares y conexiones medias.
+  const [archivo, setArchivo] = useState<"fondo.mp4" | "fondo-sd.mp4" | null>(null);
 
   useEffect(() => {
     const c = (navigator as Navigator & { connection?: ConexionLenta }).connection;
     if (c?.saveData || c?.effectiveType === "slow-2g" || c?.effectiveType === "2g") setSoloImagen(true);
+    const grande = window.matchMedia("(min-width: 900px)").matches;
+    const buena = !c?.effectiveType || c.effectiveType === "4g";
+    setArchivo(grande && buena ? "fondo.mp4" : "fondo-sd.mp4");
   }, []);
 
   useEffect(() => {
     const v = ref.current;
-    if (!v || quieto || soloImagen) return;
+    if (!v || quieto || soloImagen || !archivo) return;
     const o = new IntersectionObserver(([x]) => {
       if (x?.isIntersecting) void v.play().catch(() => undefined);
       else v.pause();
     });
     o.observe(v);
     return () => o.disconnect();
-  }, [quieto, soloImagen]);
+  }, [quieto, soloImagen, archivo]);
 
   const poster = `${BASE}/video/fondo.jpg`;
 
@@ -40,11 +45,18 @@ export function FondoVideo({ className }: { className?: string }) {
     return <img className={className} src={poster} alt="" aria-hidden="true" decoding="async" />;
   }
 
+  // Mientras se decide qué calidad, se ve la imagen fija (la misma que el primer cuadro del video).
+  if (!archivo) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img className={className} src={poster} alt="" aria-hidden="true" decoding="async" />;
+  }
+
   return (
     <video
+      key={archivo}
       ref={ref}
       className={className}
-      src={`${BASE}/video/fondo.mp4`}
+      src={`${BASE}/video/${archivo}`}
       poster={poster}
       autoPlay
       muted
