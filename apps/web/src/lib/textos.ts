@@ -16,7 +16,7 @@ export const NAV = [
 export const DOLORES: { titulo: string; texto: string }[] = [
   {
     titulo: "Quieres comer fresco, pero el día no te alcanza.",
-    texto: "Entre el trabajo, la universidad y los chicos, el mercado se queda para mañana. Y mañana, otra vez, no hay tiempo.",
+    texto: "Entre el trabajo, la universidad y tus hij@s, el mercado se queda para mañana. Y mañana, otra vez, no hay tiempo.",
   },
   {
     titulo: "Llegas tarde y ya no queda lo mejor.",
@@ -37,17 +37,17 @@ export const DOLORES: { titulo: string; texto: string }[] = [
 ];
 
 export const SOMOS = {
-  titulo: "Somos tu casera de confianza, ahora con quien ir al mercado por ti.",
+  titulo: "Una idea que nació para ayudar a otras madres.",
   parrafos: [
-    "Illari significa amanecer en quechua. La elegimos porque es la hora en que empieza nuestro trabajo: cuando Tacna todavía duerme, nosotras ya estamos en el Mercado Grau saludando a los caseros.",
-    "Nacimos de algo muy simple. Hay familias que no tienen tiempo de ir al mercado, y hay mamás que saben comprar como nadie. Juntamos las dos cosas: tú pides, y alguien con criterio hace tu compra como si fuera para su propia casa.",
-    "No somos un supermercado ni un delivery de apuro. Somos una compra hecha con cuidado, de persona a persona.",
+    "Illari nació de algo muy cercano: ayudar a otras madres. A las que se levantan temprano, tienen mil cosas por hacer y, aun así, quieren que en su mesa haya lo mejor.",
+    "Sabemos lo exigentes que pueden ser las mamás con lo que compran: que esté bien fresco, que dure, que esté bien escogido. Por eso tu compra la hace una madre con años de experiencia en el mercado, que sabe qué llevar y qué dejar.",
+    "Y Illari significa amanecer en quechua: la hora en que empezamos, cuando Tacna todavía duerme y ya estamos en el Mercado Grau saludando a los caseros.",
   ],
-  frase: "Si no nos convence, no lo llevamos.",
+  frase: "Lo mejor de lo mejor para tu mesa.",
   principios: [
-    { titulo: "Trato de casera", texto: "Te hablamos de tú, te recordamos lo que te gusta y te contamos cómo amaneció el mercado." },
-    { titulo: "Cuentas claras", texto: "Primero el estimado, después el precio real de cada cosa. Sin letra chiquita." },
-    { titulo: "Tu palabra manda", texto: "Tú decides qué se compra, qué se cambia y qué se deja. Nosotras ejecutamos." },
+    { titulo: "Bien fresco", texto: "Frutas, verduras, carnes y pollo del día. Nada de lo que quedó de ayer." },
+    { titulo: "De buena duración", texto: "Escogemos pensando en tu semana: que aguante, que rinda y no se malogre a los dos días." },
+    { titulo: "Bien escogido", texto: "Pieza por pieza, como lo haría una mamá exigente. Si no nos convence, no lo llevamos." },
   ],
 };
 
@@ -142,6 +142,9 @@ export const SUMATE = {
 export const GUIA_NUEVA: Record<string, string> = {
   somos: "Aquí te cuento quiénes somos. ¡Mucho gusto!",
   dolores: "Uy, esto lo he escuchado tanto… por eso existimos.",
+  proposito: "Mira este video: aquí se cuenta por qué existimos.",
+  tiempo: "Mueve las barras: ¡mira cuántas horas son!",
+  lista: "Toca lo que usas en tu casa. Yo me encargo del resto.",
   compromisos: "Esto no es palabrería: es cómo trabajamos todos los días.",
   llegamos: "¿Tu casa o el mercado? Tú eliges.",
   preguntas: "¿Te quedó alguna duda? Mira aquí abajo.",

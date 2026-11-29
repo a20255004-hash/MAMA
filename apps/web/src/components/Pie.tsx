@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
-import { Logo, MARCA, Sol, enlaceWhatsApp } from "@illari/ui";
+import { Logo, MARCA, enlaceWhatsApp } from "@illari/ui";
 import { datosDeLaEmpresa } from "@/lib/empresa";
 import { MANO } from "@/lib/contenido";
 import { NAV } from "@/lib/textos";
@@ -16,7 +16,6 @@ export function Pie() {
   const quieto = useReducedMotion() ?? false;
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
   const sube = useTransform(scrollYProgress, [0, 1], ["70%", "0%"]);
-  const gira = useTransform(scrollYProgress, [0, 1], [-60, 40]);
   const datos = datosDeLaEmpresa();
 
   return (
@@ -81,10 +80,9 @@ export function Pie() {
       </div>
 
       <div className="pie__gigante" aria-hidden="true">
-        <motion.span className="pie__sol" style={quieto ? undefined : { y: sube, rotate: gira }}>
-          <Sol />
-        </motion.span>
-        <Logo className="pie__logo" />
+        <motion.div className="pie__marca-gigante" style={quieto ? undefined : { y: sube }}>
+          <Logo className="pie__logo" />
+        </motion.div>
       </div>
 
       <p className="pie__fila">

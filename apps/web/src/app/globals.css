@@ -886,10 +886,6 @@ svg {
   height: auto;
 }
 
-.illa-viva.pedir__illa {
-  width: 11rem;
-}
-
 .pedir__listo h3 {
   font-family: var(--f-titulo);
   font-size: var(--t-xl);
@@ -1398,48 +1394,4 @@ html[data-bienvenida="vista"] .bienvenida {
 .pie__legal a {
   color: var(--accion-osc);
   text-underline-offset: 3px;
-}
-
-/* Illa en 3D: ocupa el mismo espacio que la Illa ilustrada (proporcion 4 a 5). */
-.illa-viva {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  touch-action: pan-y;
-  cursor: grab;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.illa-viva:active {
-  cursor: grabbing;
-}
-
-.illa-viva canvas {
-  display: block;
-  width: 100% !important;
-  height: 100% !important;
-}
-
-.illa-viva > svg {
-  width: 100%;
-  height: 100%;
-}
-
-.illa-viva__respaldo {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  transition: opacity 400ms var(--entra);
-}
-
-.illa-viva__respaldo svg {
-  width: 100%;
-  height: 100%;
-}
-
-.guia__illa .illa-viva {
-  aspect-ratio: 1;
-  border-radius: 50%;
-  overflow: hidden;
-  background: var(--amanecer);
 }

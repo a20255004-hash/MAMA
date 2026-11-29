@@ -5,6 +5,7 @@ import { motion, transform, useMotionValueEvent, useReducedMotion, useScroll, us
 import { MARCA, enlaceWhatsApp } from "@illari/ui";
 import { Cosecha } from "@/tres/Cosecha";
 import { Escribiendo } from "./Escribiendo";
+import { FondoVideo } from "./FondoVideo";
 import { reproducir } from "@/lib/sonido";
 import { usePrecargarFrutas } from "@/tres/Frutos";
 import { Lienzo } from "@/tres/Lienzo";
@@ -41,6 +42,7 @@ export function Historia() {
   return (
     <section ref={pista} id="inicio" className="historia" data-guia="inicio">
       <div className="historia__escena">
+        <FondoVideo className="historia__video" />
         <motion.div className="historia__amanecer" style={{ opacity: amanece }} aria-hidden="true" />
         <Lienzo className="historia__lienzo">
           <Suspense fallback={null}>

@@ -2,9 +2,8 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Logo, MARCA } from "@illari/ui";
+import { Illa, Logo, MARCA } from "@illari/ui";
 import { EVENTO_BIENVENIDA_CERRADA } from "./Escribiendo";
-import { IllaViva } from "./IllaViva";
 import { iniciarSonido, reproducir } from "@/lib/sonido";
 
 const CLAVE_VISTA = "illari:bienvenida";
@@ -164,7 +163,7 @@ export function Bienvenida() {
               </div>
 
               <div className="bienvenida__illa">
-                <IllaViva gesto="saluda" />
+                <Illa gesto="saluda" />
               </div>
             </div>
           </div>

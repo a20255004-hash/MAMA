@@ -92,6 +92,46 @@ export const MANO = {
 
 export const CINTA = ["Frutas", "Verduras", "Papas", "Carnes", "Pollo", "Huevos", "Abarrotes", "Hierbas"];
 
+/**
+ * Lo que dice el video "Nuestro propósito", frase por frase. Cada foto entra cada 3,2 s (ver
+ * scripts/video/hacer-videos.mjs); la frase aparece cuando la foto ya está casi completa.
+ * Si cambias el video, cambia estos tiempos (en segundos).
+ */
+export const PROPOSITO: { desde: number; hasta: number; texto: string }[] = [
+  { desde: 0.4, hasta: 3.4, texto: "Hay madres que se levantan antes de que salga el sol." },
+  { desde: 3.6, hasta: 6.6, texto: "Tienen mil cosas por hacer…" },
+  { desde: 6.8, hasta: 9.8, texto: "…y aun así quieren lo mejor para su mesa." },
+  { desde: 10, hasta: 13, texto: "Por eso nació Illari: para ayudarlas." },
+  { desde: 13.2, hasta: 16.2, texto: "Una madre con años de experiencia en el mercado escoge por ti." },
+  { desde: 16.4, hasta: 19.4, texto: "Sabe qué llevar y qué dejar." },
+  { desde: 19.6, hasta: 22.6, texto: "Bien fresco. De buena duración. Bien escogido." },
+  { desde: 22.8, hasta: 99, texto: "Lo mejor de lo mejor para tu mesa." },
+];
+
+/** Lo que se suele pedir, por grupo, para "Arma tu lista". Mismo orden que CINTA. Solo nombres de productos: sin precios. */
+export const LISTA_GRUPOS: string[][] = [
+  ["Palta", "Limón", "Naranja", "Plátano", "Manzana", "Uvas", "Mandarina", "Fresas", "Papaya", "Piña"],
+  ["Tomate", "Cebolla", "Zanahoria", "Lechuga", "Choclo", "Zapallo", "Ají", "Ajo", "Vainitas", "Espinaca"],
+  ["Papa blanca", "Papa amarilla", "Camote", "Yuca", "Olluco"],
+  ["Carne de res", "Carne molida", "Chuleta de cerdo", "Costillas", "Hígado", "Bistec"],
+  ["Pollo entero", "Pechuga", "Piernas", "Alitas", "Menudencia"],
+  ["Huevos de gallina", "Huevos de codorniz"],
+  ["Arroz", "Lentejas", "Frijoles", "Fideos", "Azúcar", "Aceite", "Quinua", "Harina", "Avena"],
+  ["Culantro", "Perejil", "Hierbabuena", "Huacatay", "Orégano", "Albahaca"],
+];
+
+/** Una foto real por palabra de la cinta (Pexels, uso libre; ver public/fotos/CREDITOS.txt). Mismo orden que CINTA. */
+export const FOTOS_CINTA: { archivo: string; alt: string }[] = [
+  { archivo: "frutas", alt: "Puesto de mercado con bandejas de fresas, cerezas, naranjas y otras frutas" },
+  { archivo: "verduras", alt: "Cajas de verduras frescas: zanahorias, zapallos, choclos y hojas verdes" },
+  { archivo: "papas", alt: "Montón de papas de piel rojiza recién sacadas" },
+  { archivo: "carnes", alt: "Carnicero en su puesto con cortes de res colgados" },
+  { archivo: "pollo", alt: "Pollos colgados en un puesto de mercado" },
+  { archivo: "huevos", alt: "Bandejas apiladas de huevos de cáscara marrón" },
+  { archivo: "abarrotes", alt: "Sacos abiertos de menestras, lentejas y granos de colores" },
+  { archivo: "hierbas", alt: "Manojos de perejil fresco atados con pita" },
+];
+
 /** Lo que dice Illa según la parte de la página que se está viendo. */
 export const GUIA: Record<string, string> = {
   inicio: "¡Hola! Soy Illa. Yo madrugo para que tú no tengas que hacerlo.",

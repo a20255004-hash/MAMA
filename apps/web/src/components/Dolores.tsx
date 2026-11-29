@@ -29,7 +29,7 @@ export function Dolores() {
   return (
     <section id="dolores" className="dolores" data-guia="dolores">
       <div className="dolores__titulo">
-        <p className="etiqueta-seccion">Te entendemos</p>
+        <p className="etiqueta-seccion">Te comprendemos</p>
         <h2 className="titulo-2" data-sin-dividir>
           ¿Te suena familiar?
         </h2>

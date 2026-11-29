@@ -721,18 +721,9 @@
   line-height: 1;
 }
 
-.pie__sol {
-  position: absolute;
-  left: 50%;
-  bottom: 12%;
-  width: clamp(5rem, 16vw, 13rem);
-  margin-left: calc(clamp(5rem, 16vw, 13rem) / -2);
-  opacity: 0.9;
-}
-
-.pie__sol svg {
-  width: 100%;
-  height: auto;
+.pie__marca-gigante {
+  display: grid;
+  place-items: center;
 }
 
 @media (min-width: 52rem) {
@@ -742,7 +733,7 @@
   }
 }
 
-/* La guía de la esquina: Illa se ve entera, sin recortes ------------------------------------------------------ */
+/* La guía de la esquina: Illa se ve entera, sin recortes, sobre un sol suave ----------------------------------- */
 
 .guia__illa {
   position: relative;
@@ -753,17 +744,13 @@
 .guia__illa::before {
   content: "";
   position: absolute;
-  inset: 14% 6% 0;
+  inset: 12% 2% 6%;
   border-radius: 50%;
   background: var(--amanecer);
 }
 
-.guia__illa .illa-viva {
+.guia__illa svg {
   position: relative;
-  aspect-ratio: 1;
-  overflow: visible;
-  border-radius: 0;
-  background: none;
 }
 
 @media (min-width: 62rem) {

@@ -127,17 +127,179 @@
 
 .trae {
   display: grid;
+  gap: var(--e-7);
+  align-content: center;
+  min-height: 90svh;
+  padding: var(--e-8) var(--margen);
+  background: var(--calida);
+}
+
+.trae__texto {
+  display: grid;
   justify-items: start;
   align-content: center;
   gap: var(--e-4);
-  min-height: 90svh;
-  padding: var(--e-9) var(--margen);
-  background: var(--calida);
+  min-width: 0;
 }
 
 @media (min-width: 62rem) {
   .trae {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    align-items: center;
+    gap: var(--e-8);
     padding-inline: max(var(--margen), calc((100% - var(--ancho)) / 2));
+  }
+}
+
+/* La foto real de lo que dice la palabra, con un marco ladeado y una nota a mano. */
+.trae__foto {
+  position: relative;
+  margin: 0;
+  justify-self: center;
+  width: min(100%, 26rem);
+}
+
+/* En el celular la foto va primero y más baja, para que se vean juntas la foto y la palabra. */
+.trae__foto {
+  order: -1;
+}
+
+@media (min-width: 62rem) {
+  .trae__foto {
+    order: 0;
+  }
+}
+
+.trae__marco {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 1.75rem;
+  overflow: hidden;
+  background: var(--amanecer);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08), 0 18px 40px rgb(75 40 10 / 0.18);
+  transform: rotate(1.6deg);
+}
+
+.trae__marco img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 0.7s ease,
+    transform 1.6s ease;
+}
+
+.trae__marco img[data-activa] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (min-width: 62rem) {
+  .trae__marco {
+    aspect-ratio: 9 / 11;
+  }
+}
+
+.trae__nota {
+  position: absolute;
+  left: -0.5rem;
+  bottom: -1.1rem;
+  max-width: 90%;
+  padding: 0.2rem 1rem 0.35rem;
+  border-radius: 999px;
+  background: var(--fondo);
+  color: var(--accion);
+  font-family: var(--f-mano);
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem);
+  line-height: 1.1;
+  box-shadow: var(--sombra);
+  transform: rotate(-4deg);
+}
+
+.trae__minis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+  margin-top: var(--e-2);
+}
+
+.trae__mini {
+  display: block;
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--amanecer);
+  cursor: pointer;
+  opacity: 0.7;
+  transition:
+    opacity 0.2s,
+    transform 0.2s,
+    border-color 0.2s;
+}
+
+.trae__mini img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.trae__mini:hover,
+.trae__mini:focus-visible {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.trae__mini[data-activa] {
+  opacity: 1;
+  border-color: var(--accion);
+}
+
+/* Con "menos movimiento": todas las fotos a la vista, quietas. */
+.trae__galeria {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e-3);
+}
+
+.trae__galeria li {
+  position: relative;
+  border-radius: 1.25rem;
+  overflow: hidden;
+}
+
+.trae__galeria img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 11;
+  object-fit: cover;
+}
+
+.trae__galeria span {
+  position: absolute;
+  left: var(--e-2);
+  bottom: var(--e-2);
+  padding: 0.1rem 0.7rem;
+  border-radius: 999px;
+  background: var(--fondo);
+  color: var(--accion);
+  font-family: var(--f-titulo);
+  font-weight: var(--peso-titulo);
+  font-size: var(--t-sec);
+}
+
+@media (min-width: 62rem) {
+  .trae__galeria {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-column: 1 / -1;
   }
 }
 
@@ -153,7 +315,7 @@
   max-width: 100%;
   font-family: var(--f-titulo);
   font-weight: var(--peso-titulo);
-  font-size: clamp(2.5rem, 1rem + 9.5vw, 10rem);
+  font-size: clamp(2.5rem, 1rem + 9vw, 6.5rem);
   line-height: 1.05;
   letter-spacing: -0.02em;
   color: var(--accion);

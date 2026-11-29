@@ -32,7 +32,7 @@ Mandarina `#c7400c` (ajustada: da 5,0:1 con texto blanco, el `#d9480f` original 
 
 ## Illa
 
-La compradora. Ilustración de la cabeza a la cintura, pensada para verse **dulce y sonriente**: cara redonda, ojos grandes con brillo, mejillas rosadas, sonrisa abierta, dos trenzas con lazos amarillos, blusa bordada y mandil del color de acción. Tres gestos: saluda, lleva la canasta, celebra. En la web:
+La compradora. Ilustración 2D de la cabeza a la cintura, **dibujada a mano y cálida** (trazo marrón suave con ligera ondulación, sin líneas rígidas), pensada para verse **dulce y sonriente**: cara redonda, ojos grandes con brillo, mejillas rosadas, sonrisa abierta, dos trenzas con lazos amarillos, blusa bordada y mandil del color de acción. Tres gestos: saluda, lleva la canasta, celebra. Está en `packages/ui/src/Illa.tsx`. Se probó un avatar 3D realista y una muñeca 3D y la dueña no los quiso: **no volver a ponerlos**. En la web:
 
 - Aparece abajo a la derecha, dice una frase al llegar a cada sección y se calla sola a los siete segundos.
 - Ofrece "Ayúdame a elegir": pregunta cómo le gusta comprar a la persona, le recomienda una forma y la lleva al pedido con esa opción ya marcada.

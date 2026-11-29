@@ -8,11 +8,11 @@ import {
   type Modalidad,
   type Paquete,
 } from "@illari/db";
-import { MARCA, enlaceWhatsApp } from "@illari/ui";
+import { Illa, MARCA, enlaceWhatsApp } from "@illari/ui";
 import { MODALIDADES, RECEPCIONES } from "@/lib/contenido";
 import { reproducir } from "@/lib/sonido";
+import { EVENTO_LISTA } from "./ArmaLista";
 import { EVENTO_MODALIDAD } from "./Formas";
-import { IllaViva } from "./IllaViva";
 
 type Estado =
   | { fase: "inicial" }
@@ -31,11 +31,23 @@ export function Pedir() {
 
   useEffect(() => {
     const alElegir = (e: Event) => setModalidad((e as CustomEvent<Modalidad>).detail);
+    // La lista armada en "Arma tu lista" queda escrita arriba del mensaje (se reemplaza si la pasan otra vez).
+    const alLlegarLista = (e: Event) => {
+      const items = (e as CustomEvent<string[]>).detail;
+      const campo = document.getElementById("mensaje");
+      if (!(campo instanceof HTMLTextAreaElement) || !items.length) return;
+      const otras = campo.value.split("\n").filter((l) => l.trim() && !l.startsWith("Mi lista:"));
+      campo.value = [`Mi lista: ${items.join(", ")}.`, ...otras].join("\n");
+    };
     window.addEventListener(EVENTO_MODALIDAD, alElegir);
+    window.addEventListener(EVENTO_LISTA, alLlegarLista);
     paquetesPublicados()
       .then(setPaquetes)
       .catch((e) => console.error("[paquetes]", e));
-    return () => window.removeEventListener(EVENTO_MODALIDAD, alElegir);
+    return () => {
+      window.removeEventListener(EVENTO_MODALIDAD, alElegir);
+      window.removeEventListener(EVENTO_LISTA, alLlegarLista);
+    };
   }, []);
 
   function enviar(e: FormEvent<HTMLFormElement>) {
@@ -95,7 +107,7 @@ export function Pedir() {
 
       {estado.fase === "enviada" ? (
         <div className="pedir__listo" role="status">
-          <IllaViva gesto="celebra" className="pedir__illa" />
+          <Illa gesto="celebra" className="pedir__illa" />
           <div>
             <h3 className="mano-titulo">¡Listo, {estado.nombre}! Ya casi.</h3>
             <p>Se abrió WhatsApp con tu pedido escrito. Dale a enviar y conversamos. Si no se abrió, ábrelo aquí.</p>

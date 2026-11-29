@@ -43,8 +43,19 @@
 
 - Menú con Quiénes somos, Formas de comprar, Cómo funciona, Nuestros compromisos y Preguntas (en el celular, menú a pantalla completa).
 - Secciones nuevas: ¿Te suena familiar?, Quiénes somos, Nuestros compromisos, Dónde llegamos, Preguntas frecuentes y Súmate; pie de página completo con el nombre gigante, enlaces legales y RUC.
-- Scroll con inercia, más efectos y la Illa 3D realista (avatar CC0 de Quaternius).
+- Scroll con inercia y más efectos.
 - Se quitó el círculo que seguía al cursor, y la Illa de la esquina ya no se recorta.
+
+## Cuarta tanda: más vida, menos texto
+
+- **Illa vuelve a ser 2D**, redibujada con un estilo cálido y humano (trazo a mano, mejillas, sonrisa abierta). Se eliminó el avatar 3D (no convenció a la dueña); sigue en el historial de git (commit `2b98c57`) por si se quisiera retomar.
+- **"Te comprendemos"** (antes "Te entendemos") y "hij@s" en lugar de "los chicos".
+- **"Quiénes somos"** cuenta la historia real: una idea para ayudar a otras madres que se levantan temprano; su mamá, con años de experiencia, escoge lo mejor (fresco, de buena duración, bien escogido).
+- **"Hoy te traemos"** muestra la foto real de lo que dice la palabra (frutas, verduras, papas, carnes, pollo, huevos, abarrotes, hierbas) y miniaturas para saltar de una a otra. **Las fotos son de archivo (Pexels, uso libre), no del Mercado Grau**: conviene cambiarlas por fotos propias (carpeta `apps/web/public/fotos`, créditos en `CREDITOS.txt`).
+- **"Tu tiempo"** (nuevo): dos controles y un gráfico que muestran cuántas horas del año se van en ir al mercado. Es solo una cuenta con los números de la persona; no promete cifras del servicio.
+- **"Arma tu lista"** (nuevo): la persona toca lo que suele comprar, se escribe su papelito y con un toque pasa al formulario del pedido (queda escrita en el mensaje). Se recuerda en el navegador.
+- **Videos** (hechos con `scripts/video/hacer-videos.mjs`, ffmpeg y las fotos de archivo): *Nuestro propósito* (sección nueva, con las frases escritas encima según el segundo del video, pausa y puntos para saltar) y un fondo suave en bucle detrás del inicio. Con "menos movimiento" o ahorro de datos se ve una imagen fija. Para rehacerlos con fotos propias, ver el encabezado del script.
+- El pie de página tenía dos soles; ahora solo uno (el del logo).
 
 ## Todavía no existe (se hará por fases)
 

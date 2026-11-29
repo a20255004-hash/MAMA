@@ -5,7 +5,7 @@ import type { Modalidad } from "@illari/db";
 import { AYUDA, GUIA, MODALIDADES } from "@/lib/contenido";
 import { reproducir } from "@/lib/sonido";
 import { EVENTO_MODALIDAD } from "./Formas";
-import { IllaViva } from "./IllaViva";
+import { Illa } from "@illari/ui";
 
 const CLAVE = "illari:guia-callada";
 const SEGUNDOS_VISIBLE = 7;
@@ -157,7 +157,7 @@ export function Guia() {
         aria-expanded={abierto}
         aria-label={abierto ? "Ocultar lo que dice Illa" : "Hablar con Illa"}
       >
-        <IllaViva gesto="canasta" arrastrable={false} plano="retrato" />
+        <Illa gesto="saluda" />
       </button>
     </aside>
   );

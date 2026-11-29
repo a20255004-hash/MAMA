@@ -1,3 +1,4 @@
+import { ArmaLista } from "@/components/ArmaLista";
 import { Bienvenida } from "@/components/Bienvenida";
 import { Cabecera } from "@/components/Cabecera";
 import { CintaGigante } from "@/components/CintaGigante";
@@ -15,10 +16,12 @@ import { Pedir } from "@/components/Pedir";
 import { Pie } from "@/components/Pie";
 import { Preguntas } from "@/components/Preguntas";
 import { ProgresoScroll } from "@/components/ProgresoScroll";
+import { Proposito } from "@/components/Proposito";
 import { Quien } from "@/components/Quien";
 import { Somos } from "@/components/Somos";
 import { Suave } from "@/components/Suave";
 import { Sumate } from "@/components/Sumate";
+import { TuTiempo } from "@/components/TuTiempo";
 
 export default function Pagina() {
   return (
@@ -34,10 +37,13 @@ export default function Pagina() {
 
         <Manifiesto />
         <Dolores />
+        <TuTiempo />
         <HoyTeTraemos />
         <Somos />
+        <Proposito />
         <Formas />
         <Pasos />
+        <ArmaLista />
         <Compromisos />
         <CintaGigante />
         <Quien />
