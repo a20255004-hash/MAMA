@@ -1315,7 +1315,7 @@ html[data-bienvenida="vista"] .bienvenida {
 .bienvenida__illa {
   position: relative;
   justify-self: center;
-  width: min(11rem, 44vw);
+  width: min(14rem, 58vw);
   margin-bottom: -1px;
   animation: bienvenida-sube var(--m-300) var(--entra) 500ms both;
 }
@@ -1423,4 +1423,23 @@ html[data-bienvenida="vista"] .bienvenida {
 .illa-viva > svg {
   width: 100%;
   height: 100%;
+}
+
+.illa-viva__respaldo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 400ms var(--entra);
+}
+
+.illa-viva__respaldo svg {
+  width: 100%;
+  height: 100%;
+}
+
+.guia__illa .illa-viva {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--amanecer);
 }

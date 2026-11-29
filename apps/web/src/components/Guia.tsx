@@ -157,7 +157,7 @@ export function Guia() {
         aria-expanded={abierto}
         aria-label={abierto ? "Ocultar lo que dice Illa" : "Hablar con Illa"}
       >
-        <IllaViva gesto="saluda" arrastrable={false} />
+        <IllaViva gesto="saluda" arrastrable={false} plano="retrato" />
       </button>
     </aside>
   );
