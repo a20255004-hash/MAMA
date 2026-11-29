@@ -18,12 +18,26 @@ export function Somos() {
           <p className="etiqueta-seccion">Quiénes somos</p>
           <h2 className="titulo-2">{SOMOS.titulo}</h2>
         </div>
-        <div className="somos__texto">
-          {SOMOS.parrafos.map((p) => (
-            <p key={p} data-revela>
-              {p}
-            </p>
-          ))}
+        <div className="somos__derecha">
+          <div className="somos__texto">
+            {SOMOS.parrafos.map((p) => (
+              <p key={p} data-revela>
+                {p}
+              </p>
+            ))}
+          </div>
+          <figure className="somos__foto" data-revela>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/fotos/bolsa.webp`}
+              alt="Una compradora en el mercado con su bolsa de rafia a cuadros, frente a un puesto de pescado"
+              width={800}
+              height={600}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Así se va al mercado: con la bolsa de siempre.</figcaption>
+          </figure>
         </div>
       </div>
 

@@ -2,14 +2,15 @@
 
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { CINTA, FOTOS_CINTA } from "@/lib/contenido";
+import { CINTA_FOTOS } from "@/lib/contenido";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const foto = (archivo: string) => `${BASE}/fotos/${archivo}.webp`;
+const PALABRAS = CINTA_FOTOS.map((f) => f.palabra);
 
 /**
  * "Hoy te traemos…" con una palabra gigante que se escribe, se borra y cambia: frutas, verduras, papas…
- * Al lado, la foto real de lo que dice la palabra. Abajo, miniaturas para saltar a la que quieras.
+ * Al lado, la foto real (del Mercado Grau) de lo que dice la palabra. Abajo, miniaturas para saltar a otra.
  * Solo se mueve mientras está a la vista. Con "menos movimiento", muestra todas las fotos quietas.
  */
 export function HoyTeTraemos() {
@@ -30,7 +31,7 @@ export function HoyTeTraemos() {
 
   useEffect(() => {
     if (quieto || !visible) return;
-    const palabra = CINTA[i % CINTA.length] ?? "";
+    const palabra = PALABRAS[i % PALABRAS.length] ?? "";
     let t: number;
     if (!borrando && n < palabra.length) t = window.setTimeout(() => setN(n + 1), 85);
     else if (!borrando) t = window.setTimeout(() => setBorrando(true), 1700);
@@ -44,13 +45,13 @@ export function HoyTeTraemos() {
     return () => window.clearTimeout(t);
   }, [quieto, visible, n, borrando, i]);
 
-  const activa = i % CINTA.length;
-  const palabra = CINTA[activa] ?? "";
+  const activa = i % PALABRAS.length;
+  const palabra = PALABRAS[activa] ?? "";
 
   function ir(k: number) {
     setBorrando(false);
     setI(k);
-    setN((CINTA[k] ?? "").length);
+    setN((PALABRAS[k] ?? "").length);
   }
 
   return (
@@ -58,7 +59,7 @@ export function HoyTeTraemos() {
       <div className="trae__texto">
         <p className="trae__antes">Hoy te traemos</p>
         {quieto ? (
-          <p className="trae__lista">{CINTA.join(", ").toLowerCase()}.</p>
+          <p className="trae__lista">{PALABRAS.join(", ").toLowerCase()}.</p>
         ) : (
           <p className="trae__palabra" aria-hidden="true">
             {palabra.slice(0, n)}
@@ -66,23 +67,23 @@ export function HoyTeTraemos() {
           </p>
         )}
         <p className="solo-lectores" aria-live="off">
-          {CINTA.join(", ")}
+          {PALABRAS.join(", ")}
         </p>
 
         {!quieto && (
           <ul className="trae__minis" aria-label="Elige qué ver">
-            {FOTOS_CINTA.map((f, k) => (
+            {CINTA_FOTOS.map((f, k) => (
               <li key={f.archivo}>
                 <button
                   type="button"
                   className="trae__mini"
                   data-activa={k === activa || undefined}
-                  aria-label={`Ver ${CINTA[k]}`}
+                  aria-label={`Ver ${f.palabra}`}
                   aria-pressed={k === activa}
                   onClick={() => ir(k)}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={foto(f.archivo)} alt="" width={96} height={96} loading="lazy" decoding="async" />
+                  <img src={foto(f.archivo)} alt="" width={96} height={72} loading="lazy" decoding="async" />
                 </button>
               </li>
             ))}
@@ -96,26 +97,26 @@ export function HoyTeTraemos() {
 
       {quieto ? (
         <ul className="trae__galeria">
-          {FOTOS_CINTA.map((f, k) => (
+          {CINTA_FOTOS.map((f) => (
             <li key={f.archivo}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={foto(f.archivo)} alt={f.alt} width={450} height={550} loading="lazy" decoding="async" />
-              <span>{CINTA[k]}</span>
+              <img src={foto(f.archivo)} alt={f.alt} width={800} height={600} loading="lazy" decoding="async" />
+              <span>{f.palabra}</span>
             </li>
           ))}
         </ul>
       ) : (
         <figure className="trae__foto" data-revela>
           <div className="trae__marco">
-            {FOTOS_CINTA.map((f, k) => (
+            {CINTA_FOTOS.map((f, k) => (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 key={f.archivo}
                 src={foto(f.archivo)}
                 alt={k === activa ? f.alt : ""}
                 aria-hidden={k === activa ? undefined : true}
-                width={450}
-                height={550}
+                width={800}
+                height={600}
                 loading={k === 0 ? "eager" : "lazy"}
                 decoding="async"
                 data-activa={k === activa || undefined}

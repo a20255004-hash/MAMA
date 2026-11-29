@@ -1,0 +1,76 @@
+/* Fotos reales del Mercado Grau en "Quiénes somos" y "Dónde llegamos" ---------------------------- */
+
+.somos__derecha {
+  display: grid;
+  gap: var(--e-6);
+  min-width: 0;
+}
+
+.somos__foto {
+  position: relative;
+  margin: 0 0 var(--e-5);
+  max-width: 38rem;
+}
+
+.somos__foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 1.5rem;
+  box-shadow:
+    0 1px 3px rgb(0 0 0 / 0.08),
+    0 16px 36px rgb(75 40 10 / 0.18);
+  transform: rotate(-1.2deg);
+}
+
+.somos__foto figcaption {
+  position: absolute;
+  right: 0.5rem;
+  bottom: -1.25rem;
+  max-width: 85%;
+  padding: 0.2rem 1rem 0.3rem;
+  border-radius: 999px;
+  background: var(--calida);
+  color: var(--accion-osc);
+  font-family: var(--f-mano);
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.85rem);
+  line-height: 1.15;
+  box-shadow: var(--sombra);
+  transform: rotate(2deg);
+}
+
+/* Dónde llegamos: la foto arriba, el texto abajo */
+.mosaico {
+  align-content: end;
+  min-height: 26rem;
+  padding-top: calc(var(--e-6) + 11rem);
+}
+
+.mosaico__foto {
+  position: absolute;
+  top: var(--e-5);
+  left: var(--e-5);
+  right: var(--e-5);
+  width: calc(100% - 2 * var(--e-5));
+  height: 10rem;
+  object-fit: cover;
+  border-radius: 1.1rem;
+  box-shadow: var(--sombra);
+}
+
+/* En "A tu casa" lo que importa es la bolsa de cuadros, que está abajo a la izquierda de la foto. */
+.mosaico:first-child .mosaico__foto {
+  object-position: 28% 88%;
+}
+
+@media (min-width: 40rem) {
+  .mosaico__foto {
+    height: 12rem;
+  }
+
+  .mosaico {
+    padding-top: calc(var(--e-6) + 13rem);
+  }
+}

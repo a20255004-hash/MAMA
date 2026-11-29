@@ -47,7 +47,7 @@ export function Dolores() {
         ))}
         <li className="dolores__cierre" data-i={DOLORES.length - 1}>
           <p>
-            Para eso estamos. Hacemos ese camino por ti, con el cuidado de quien compra para su propia casa.
+            Para eso estamos: ese camino lo hacemos nosotras.
           </p>
           <a className="boton boton--accion boton--grande" href="#pedir">
             Quiero que me ayuden

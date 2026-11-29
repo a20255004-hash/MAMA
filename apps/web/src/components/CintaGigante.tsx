@@ -3,7 +3,7 @@
 import { motion, useReducedMotion, useScroll, useSpring, useTransform, useVelocity } from "motion/react";
 import { useRef } from "react";
 
-const FRASES = ["Duerme un ratito más", "Hoy vamos al mercado por ti", "Compramos como para nuestra mesa"];
+const FRASES = ["Duerme un ratito más", "Hoy vamos al mercado por ti", "Lo mejor de lo mejor"];
 
 /**
  * Dos cintas de letras gigantes que corren en sentidos opuestos con el scroll

@@ -156,7 +156,7 @@
   position: relative;
   margin: 0;
   justify-self: center;
-  width: min(100%, 26rem);
+  width: min(100%, 34rem);
 }
 
 /* En el celular la foto va primero y más baja, para que se vean juntas la foto y la palabra. */
@@ -198,11 +198,6 @@
   transform: scale(1);
 }
 
-@media (min-width: 62rem) {
-  .trae__marco {
-    aspect-ratio: 9 / 11;
-  }
-}
 
 .trae__nota {
   position: absolute;
@@ -279,7 +274,7 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 9 / 11;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
 }
 

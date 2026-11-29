@@ -264,6 +264,37 @@
     border-color 0.25s;
 }
 
+/* Grupos que aún no tienen foto propia: un círculo con la inicial, hasta que haya una foto real. */
+.lista__inicial {
+  display: grid;
+  place-items: center;
+  width: 4.25rem;
+  height: 4.25rem;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  background: var(--amanecer);
+  color: var(--accion-osc);
+  font-family: var(--f-titulo);
+  font-weight: var(--peso-titulo);
+  font-size: 1.75rem;
+  opacity: 0.75;
+  transition:
+    transform 0.25s,
+    opacity 0.25s,
+    border-color 0.25s;
+}
+
+.lista__grupo:hover .lista__inicial,
+.lista__grupo:focus-visible .lista__inicial {
+  opacity: 1;
+  transform: translateY(-3px);
+}
+
+.lista__grupo[aria-pressed="true"] .lista__inicial {
+  opacity: 1;
+  border-color: var(--accion);
+}
+
 .lista__grupo:hover img,
 .lista__grupo:focus-visible img {
   opacity: 1;

@@ -100,8 +100,8 @@ export function Pedir() {
       <div className="pedir__intro">
         <h2 className="titulo-2">¿Qué te traemos?</h2>
         <p className="bajada">
-          Déjanos tus datos y se abrirá WhatsApp con tu pedido ya escrito. Conversamos, te pasamos los precios y
-          recién ahí decides. Sin compromiso.
+          Déjanos tus datos y se abrirá WhatsApp con tu pedido ya escrito. Como te contamos, primero conversamos y
+          recién después decides. Sin compromiso.
         </p>
       </div>
 

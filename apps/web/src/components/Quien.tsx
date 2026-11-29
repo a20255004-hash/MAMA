@@ -32,8 +32,7 @@ export function Quien() {
 
         <div className="quien__texto">
           <p className="quien__bajada">
-            Detrás de cada compra hay una mamá con años de mercado encima. Sabe cuándo la palta está en su punto, qué
-            tomate aguanta la semana y cuándo es mejor esperar a mañana.
+            Ya lo contamos: tu compra la hace una mamá con años de mercado encima. Esto es lo que mira cuando escoge.
           </p>
           <ul className="quien__lista">
             {CRITERIOS.map((c) => (

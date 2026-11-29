@@ -51,11 +51,20 @@ function Trenza({ x, lado }: { x: number; lado: -1 | 1 }) {
   );
 }
 
-/** Bolsa de aguayo (tela andina de franjas) con la verdura asomando. */
+/**
+ * La bolsa de rafia a cuadros azules y blancos, la de toda la vida en el mercado (copiada de las fotos del
+ * Mercado Grau), con la verdura asomando.
+ */
 function BolsaAguayo({ x, y, id }: { x: number; y: number; id: string }) {
-  const franjas = ["#c7400c", "#f5b700", "#2f5d46", "#f4d3ae", "#e07b00", "#a33409", "#2f5d46", "#f5b700"];
   return (
     <g transform={`translate(${x} ${y})`}>
+      <defs>
+        <pattern id={`${id}-cuadros`} width="13" height="13" patternUnits="userSpaceOnUse">
+          <rect width="13" height="13" fill="#fbfaf4" />
+          <rect width="6.500" height="13" fill="#3f6fb5" opacity="0.72" />
+          <rect width="13" height="6.500" fill="#3f6fb5" opacity="0.72" />
+        </pattern>
+      </defs>
       <clipPath id={`${id}-aguayo`}>
         <path d="M0 8h60l-5 52a8 8 0 0 1-8 7H13a8 8 0 0 1-8-7z" />
       </clipPath>
@@ -69,15 +78,15 @@ function BolsaAguayo({ x, y, id }: { x: number; y: number; id: string }) {
       <path d="M55-4l-4-9M57-4l1-10M59-3l5-7" stroke="#4f8a35" strokeWidth="2.600" strokeLinecap="round" />
       {/* cuerpo tejido */}
       <g clipPath={`url(#${id}-aguayo)`}>
-        {franjas.map((c, i) => (
-          <rect key={i} x={i * 7.8} y="0" width="8" height="70" fill={c} />
-        ))}
-        <path d="M0 22h60M0 38h60M0 54h60" stroke="#000" strokeOpacity="0.14" strokeWidth="1.400" strokeDasharray="2 3" />
+        <rect x="-2" y="0" width="66" height="70" fill={`url(#${id}-cuadros)`} />
+        <rect x="-2" y="0" width="7" height="70" fill="#b0507a" opacity="0.55" />
+        <rect x="55" y="0" width="7" height="70" fill="#b0507a" opacity="0.55" />
+        <path d="M0 24h60M0 42h60" stroke="#fff" strokeOpacity="0.5" strokeWidth="1.400" strokeDasharray="2 3" />
         <path d="M-2 70L-2 8h64v62z" fill="none" />
       </g>
       <path d="M0 8h60l-5 52a8 8 0 0 1-8 7H13a8 8 0 0 1-8-7z" fill="none" {...TRAZO} />
       {/* asas */}
-      <path d="M14 8C14-14 22-20 30-20S46-14 46 8" fill="none" stroke="#7a4a22" strokeWidth="4.200" strokeLinecap="round" />
+      <path d="M14 8C14-14 22-20 30-20S46-14 46 8" fill="none" stroke="#2f5497" strokeWidth="4.200" strokeLinecap="round" />
     </g>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CINTA, FOTOS_CINTA, LISTA_GRUPOS } from "@/lib/contenido";
+import { LISTA_GRUPOS } from "@/lib/contenido";
 import { reproducir } from "@/lib/sonido";
 
 /** Evento con el que esta lista le pasa al formulario lo que la persona fue tocando. */
@@ -53,7 +53,8 @@ export function ArmaLista() {
     window.dispatchEvent(new CustomEvent<string[]>(EVENTO_LISTA, { detail: lista }));
   }
 
-  const items = LISTA_GRUPOS[grupo] ?? [];
+  const actual = LISTA_GRUPOS[grupo];
+  const items = actual?.items ?? [];
 
   return (
     <section id="lista" className="lista" data-guia="lista">
@@ -69,30 +70,29 @@ export function ArmaLista() {
       <div className="lista__cuerpo">
         <div className="lista__escoger">
           <ul className="lista__grupos" aria-label="Tipo de producto">
-            {CINTA.map((nombre, k) => (
-              <li key={nombre}>
+            {LISTA_GRUPOS.map((g, k) => (
+              <li key={g.nombre}>
                 <button
                   type="button"
                   className="lista__grupo"
                   aria-pressed={k === grupo}
                   onClick={() => setGrupo(k)}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={`${BASE}/fotos/${FOTOS_CINTA[k]?.archivo}.webp`}
-                    alt=""
-                    width={96}
-                    height={96}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span>{nombre}</span>
+                  {g.foto ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={`${BASE}/fotos/${g.foto}.webp`} alt="" width={96} height={96} loading="lazy" decoding="async" />
+                  ) : (
+                    <b className="lista__inicial" aria-hidden="true">
+                      {g.nombre.slice(0, 1)}
+                    </b>
+                  )}
+                  <span>{g.nombre}</span>
                 </button>
               </li>
             ))}
           </ul>
 
-          <ul className="lista__chips" aria-label={`Productos: ${CINTA[grupo]}`}>
+          <ul className="lista__chips" aria-label={`Productos: ${actual?.nombre ?? ""}`}>
             {items.map((item) => (
               <li key={item}>
                 <button

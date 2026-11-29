@@ -709,7 +709,9 @@
   position: relative;
   display: grid;
   place-items: center;
-  height: clamp(8rem, 30vw, 24rem);
+  /* La altura la manda el propio nombre (sin altura fija), con un respiro arriba para el sol y abajo para la base de las letras. */
+  font-size: clamp(5.5rem, 26vw, 22rem);
+  padding: 0.14em 0 0.08em;
   overflow: hidden;
   user-select: none;
 }
@@ -717,8 +719,7 @@
 .pie__gigante .pie__logo {
   position: relative;
   z-index: 1;
-  font-size: clamp(7rem, 33vw, 27rem);
-  line-height: 1;
+  font-size: 1em;
 }
 
 .pie__marca-gigante {

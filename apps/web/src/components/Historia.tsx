@@ -55,7 +55,7 @@ export function Historia() {
           <Escribiendo
             como="p"
             className="acto__texto"
-            texto={`Escogemos tu fruta, tu verdura y tu pollo en el ${MARCA.mercado} como si fueran para nuestra propia mesa, y te los llevamos a casa.`}
+            texto={`Escogemos tu fruta, tu verdura y tu pollo en el ${MARCA.mercado} y te los llevamos a casa.`}
             velocidad={20}
             retraso={900}
           />

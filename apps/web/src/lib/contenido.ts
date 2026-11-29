@@ -26,7 +26,7 @@ export const MODALIDADES: { id: Modalidad; nombre: string; resumen: string; deta
     nombre: "Compra delegada",
     resumen: "Confía en nuestro ojo.",
     detalle:
-      "Cuéntanos para cuántos cocinas y cuánto quieres gastar. Escogemos lo mejor del día, como lo haríamos para nuestra casa.",
+      "Cuéntanos para cuántos cocinas y cuánto quieres gastar. Nosotras elegimos lo mejor del día, con el mismo ojo exigente de siempre.",
   },
   {
     id: "caseros",
@@ -48,24 +48,24 @@ export const PASOS: { momento: string; titulo: string; texto: string }[] = [
     momento: "Un día antes",
     titulo: "Nos cuentas qué necesitas.",
     texto:
-      "Por aquí, por WhatsApp o con una llamada, como te quede más cómodo. De paso nos dices qué hacemos si algo no hay.",
+      "Por aquí, por WhatsApp o con una llamada, como te quede más cómodo.",
   },
   {
     momento: "Antes de comprar",
     titulo: "Te pasamos los precios.",
     texto:
-      "Preguntamos cómo amaneció el mercado y te enviamos tu cotización. No compramos nada hasta que tú nos digas que sí.",
+      "Preguntamos cómo amaneció el mercado y te enviamos la cotización. Tú decides si seguimos.",
   },
   {
     momento: "De madrugada",
     titulo: "Vamos por lo tuyo.",
     texto:
-      "Recorremos los puestos y escogemos pieza por pieza. Si algo no hay, hacemos lo que quedamos contigo. Nada de sorpresas.",
+      "Recorremos los puestos con calma y escogemos lo tuyo. Si algo no hay, hacemos lo que quedamos contigo.",
   },
   {
     momento: "En la mañana",
     titulo: "Llega a tus manos.",
-    texto: "Te lo llevamos a tu casa, en cualquier parte de Tacna, o lo recoges en el Mercado Grau. Tú eliges.",
+    texto: "Te lo llevamos a casa o lo recoges en el Mercado Grau, como hayamos quedado.",
   },
 ];
 
@@ -79,8 +79,8 @@ export const CRITERIOS: { titulo: string; texto: string }[] = [
     texto: "Si ya tienes los tuyos, vamos donde ellos. Y si no, compramos donde sabemos que es bueno.",
   },
   {
-    titulo: "Siempre con tu permiso",
-    texto: "No cambiamos un producto por otro sin avisarte. Tu compra es tuya; nosotras solo te la traemos.",
+    titulo: "El punto justo",
+    texto: "Sabe cuándo la palta está en su punto, qué tomate aguanta la semana y cuándo conviene esperar a mañana.",
   },
 ];
 
@@ -90,7 +90,21 @@ export const MANO = {
   cierre: "Con cariño, Illa",
 } as const;
 
-export const CINTA = ["Frutas", "Verduras", "Papas", "Carnes", "Pollo", "Huevos", "Abarrotes", "Hierbas"];
+/** Todo lo que se consigue (cinta de palabras que corre). */
+export const CINTA = ["Frutas", "Verduras", "Papas", "Carnes", "Pollo", "Pescados", "Huevos", "Abarrotes", "Hierbas"];
+
+/**
+ * "Hoy te traemos…": una palabra con su foto real del Mercado Grau (fotos de la dueña, recortadas con
+ * scripts/video/preparar-fotos.mjs). Solo van palabras que tienen foto propia; las demás están en la lista.
+ */
+export const CINTA_FOTOS: { palabra: string; archivo: string; alt: string }[] = [
+  { palabra: "Frutas", archivo: "frutas", alt: "Puesto del Mercado Grau con uvas, mandarinas, guayabas y otras frutas" },
+  { palabra: "Verduras", archivo: "verduras", alt: "Pasillo del Mercado Grau con costales de zanahoria, tomates y cebollas" },
+  { palabra: "Papas", archivo: "papas", alt: "Costales y montones de papas en un puesto del Mercado Grau" },
+  { palabra: "Pollo", archivo: "pollo", alt: "Puesto de pollos del Mercado Grau, con los pollos listos sobre el mostrador" },
+  { palabra: "Pescados", archivo: "pescados", alt: "Un vendedor del mercado levanta dos pescados frescos sobre su puesto" },
+  { palabra: "Mucho más", archivo: "grau", alt: "Entrada del Centro Comercial Grau, Mercado Mayorista Grau, en Tacna" },
+];
 
 /**
  * Lo que dice el video "Nuestro propósito", frase por frase. Cada foto entra cada 3,2 s (ver
@@ -108,28 +122,20 @@ export const PROPOSITO: { desde: number; hasta: number; texto: string }[] = [
   { desde: 22.8, hasta: 99, texto: "Lo mejor de lo mejor para tu mesa." },
 ];
 
-/** Lo que se suele pedir, por grupo, para "Arma tu lista". Mismo orden que CINTA. Solo nombres de productos: sin precios. */
-export const LISTA_GRUPOS: string[][] = [
-  ["Palta", "Limón", "Naranja", "Plátano", "Manzana", "Uvas", "Mandarina", "Fresas", "Papaya", "Piña"],
-  ["Tomate", "Cebolla", "Zanahoria", "Lechuga", "Choclo", "Zapallo", "Ají", "Ajo", "Vainitas", "Espinaca"],
-  ["Papa blanca", "Papa amarilla", "Camote", "Yuca", "Olluco"],
-  ["Carne de res", "Carne molida", "Chuleta de cerdo", "Costillas", "Hígado", "Bistec"],
-  ["Pollo entero", "Pechuga", "Piernas", "Alitas", "Menudencia"],
-  ["Huevos de gallina", "Huevos de codorniz"],
-  ["Arroz", "Lentejas", "Frijoles", "Fideos", "Azúcar", "Aceite", "Quinua", "Harina", "Avena"],
-  ["Culantro", "Perejil", "Hierbabuena", "Huacatay", "Orégano", "Albahaca"],
-];
-
-/** Una foto real por palabra de la cinta (Pexels, uso libre; ver public/fotos/CREDITOS.txt). Mismo orden que CINTA. */
-export const FOTOS_CINTA: { archivo: string; alt: string }[] = [
-  { archivo: "frutas", alt: "Puesto de mercado con bandejas de fresas, cerezas, naranjas y otras frutas" },
-  { archivo: "verduras", alt: "Cajas de verduras frescas: zanahorias, zapallos, choclos y hojas verdes" },
-  { archivo: "papas", alt: "Montón de papas de piel rojiza recién sacadas" },
-  { archivo: "carnes", alt: "Carnicero en su puesto con cortes de res colgados" },
-  { archivo: "pollo", alt: "Pollos colgados en un puesto de mercado" },
-  { archivo: "huevos", alt: "Bandejas apiladas de huevos de cáscara marrón" },
-  { archivo: "abarrotes", alt: "Sacos abiertos de menestras, lentejas y granos de colores" },
-  { archivo: "hierbas", alt: "Manojos de perejil fresco atados con pita" },
+/**
+ * Lo que se suele pedir, por grupo, para "Arma tu lista". Solo nombres de productos: sin precios.
+ * `foto` es el archivo de public/fotos; los grupos sin foto propia muestran la inicial.
+ */
+export const LISTA_GRUPOS: { nombre: string; foto?: string; items: string[] }[] = [
+  { nombre: "Frutas", foto: "frutas", items: ["Palta", "Limón", "Naranja", "Plátano", "Manzana", "Uvas", "Mandarina", "Fresas", "Papaya", "Piña"] },
+  { nombre: "Verduras", foto: "verduras", items: ["Tomate", "Cebolla", "Zanahoria", "Lechuga", "Choclo", "Zapallo", "Ají", "Ajo", "Vainitas", "Espinaca"] },
+  { nombre: "Papas", foto: "papas", items: ["Papa blanca", "Papa amarilla", "Camote", "Yuca", "Olluco"] },
+  { nombre: "Carnes", items: ["Carne de res", "Carne molida", "Chuleta de cerdo", "Costillas", "Hígado", "Bistec"] },
+  { nombre: "Pollo", foto: "pollo", items: ["Pollo entero", "Pechuga", "Piernas", "Alitas", "Menudencia"] },
+  { nombre: "Pescados", foto: "pescados", items: ["Bonito", "Pejerrey", "Pescado para ceviche", "Pescado para sudado", "Pescado para frito"] },
+  { nombre: "Huevos", items: ["Huevos de gallina", "Huevos de codorniz"] },
+  { nombre: "Abarrotes", items: ["Arroz", "Lentejas", "Frijoles", "Fideos", "Azúcar", "Aceite", "Quinua", "Harina", "Avena"] },
+  { nombre: "Hierbas", items: ["Culantro", "Perejil", "Hierbabuena", "Huacatay", "Orégano", "Albahaca"] },
 ];
 
 /** Lo que dice Illa según la parte de la página que se está viendo. */

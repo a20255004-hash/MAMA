@@ -12,9 +12,20 @@ export function Llegamos() {
       <div className="llegamos__mosaicos">
         {LLEGAMOS.opciones.map((o, i) => (
           <article key={o.titulo} className="mosaico" data-inclina data-revela style={{ ["--i" as string]: i }}>
-            <span className="mosaico__fondo" aria-hidden="true">
-              {i === 0 ? "Tacna" : "Grau"}
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="mosaico__foto"
+              src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/fotos/${i === 0 ? "bolsa" : "grau"}.webp`}
+              alt={
+                i === 0
+                  ? "Una compradora lleva su bolsa de rafia a cuadros por el mercado"
+                  : "Entrada del Centro Comercial Grau, Mercado Mayorista Grau, en Tacna"
+              }
+              width={800}
+              height={600}
+              loading="lazy"
+              decoding="async"
+            />
             <h3>{o.titulo}</h3>
             <p>{o.texto}</p>
           </article>

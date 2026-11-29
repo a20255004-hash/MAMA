@@ -60,6 +60,7 @@ export function Proposito() {
       <div className="proposito__cabeza">
         <p className="etiqueta-seccion">Nuestro propósito</p>
         <h2 className="titulo-2">Que ninguna mamá tenga que escoger entre el tiempo y lo mejor.</h2>
+        <p className="bajada">Lo que ya te contamos, ahora con imágenes del mercado donde empieza todo.</p>
       </div>
 
       <div className="proposito__escena" data-revela>

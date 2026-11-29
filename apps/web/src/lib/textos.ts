@@ -47,7 +47,7 @@ export const SOMOS = {
   principios: [
     { titulo: "Bien fresco", texto: "Frutas, verduras, carnes y pollo del día. Nada de lo que quedó de ayer." },
     { titulo: "De buena duración", texto: "Escogemos pensando en tu semana: que aguante, que rinda y no se malogre a los dos días." },
-    { titulo: "Bien escogido", texto: "Pieza por pieza, como lo haría una mamá exigente. Si no nos convence, no lo llevamos." },
+    { titulo: "Bien escogido", texto: "Con el ojo de una mamá exigente: si algo no nos convence, se queda en el puesto." },
   ],
 };
 
@@ -60,12 +60,12 @@ export const COMPROMISOS: { numero: string; titulo: string; texto: string }[] = 
   {
     numero: "02",
     titulo: "Precios reales, a la vista",
-    texto: "Te pasamos un estimado con los precios del día y, al terminar, te mostramos lo que costó cada cosa. Sin sorpresas.",
+    texto: "Cuando terminamos, te mostramos lo que costó cada cosa. Lo que ves es lo que se compró, sin sorpresas.",
   },
   {
     numero: "03",
-    titulo: "Como para nuestra mesa",
-    texto: "Si la palta está dura o el tomate está pasado, no lo llevamos. Tu mesa merece lo que pondríamos en la nuestra.",
+    titulo: "Si no lo llevaríamos, no lo llevamos",
+    texto: "Lo reafirmamos: si la palta está dura o el tomate pasado, no va a tu bolsa. Tu mesa merece lo mejor.",
   },
   {
     numero: "04",
@@ -107,16 +107,16 @@ export const PREGUNTAS: { pregunta: string; respuesta: string }[] = [
   {
     pregunta: "¿Cuánto me van a cobrar?",
     respuesta:
-      "Primero te enviamos una cotización con los precios del día y nuestro servicio. Recién cuando tú la apruebas, compramos. Los detalles de pago los coordinamos contigo directamente por WhatsApp o llamada.",
+      "Primero te enviamos la cotización, con los precios del día y nuestro servicio. Los detalles de pago los coordinamos contigo directamente por WhatsApp o llamada.",
   },
   {
     pregunta: "¿Y si no hay lo que pedí?",
     respuesta:
-      "Nunca cambiamos un producto sin tu permiso. Para cada uno nos dices qué prefieres: reemplazarlo por algo similar, consultarte antes o dejarlo.",
+      "Como te prometimos, nunca cambiamos nada sin tu permiso. Para cada producto nos dices qué prefieres: reemplazarlo por algo similar, consultarte antes o dejarlo.",
   },
   {
     pregunta: "¿Dónde y cuándo lo recibo?",
-    respuesta: "En tu casa, en cualquier parte de la ciudad de Tacna, o lo recoges en el Mercado Grau. El día y la hora los coordinamos contigo.",
+    respuesta: "Como te contamos arriba: en tu casa o en el Mercado Grau, tú eliges. El día y la hora los coordinamos contigo.",
   },
   {
     pregunta: "¿Puedo comprar con mis caseros de siempre?",

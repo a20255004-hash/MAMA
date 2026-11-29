@@ -155,7 +155,7 @@ export function Bienvenida() {
                 <p className="bienvenida__sub">Hoy vamos al mercado por ti.</p>
                 <p className="bienvenida__detalle">
                   Soy Illa. Mientras tú descansas, yo recorro el {MARCA.mercado} y escojo tu fruta, tu verdura y tu
-                  pollo como para mi propia mesa.
+                  pollo, con toda calma.
                 </p>
                 <button ref={boton} type="button" className="boton boton--accion boton--grande bienvenida__entrar" onClick={cerrar}>
                   Pasa, estás en tu casa

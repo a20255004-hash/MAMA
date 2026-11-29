@@ -23,7 +23,7 @@ export function Pie() {
       <div className="pie__arriba">
         <div className="pie__marca">
           <p className="pie__frase">
-            {MARCA.nombre} significa amanecer en quechua. Así queremos que empiece tu día: con tu mercado ya hecho.
+            Como te contamos, {MARCA.nombre} es amanecer. Así queremos que empiece tu día: con tu mercado ya hecho.
           </p>
           <p className="pie__firma">{MANO.cierre}</p>
         </div>

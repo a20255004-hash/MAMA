@@ -1,50 +1,34 @@
 /**
- * Hace los dos videos de la página con ffmpeg a partir de fotos reales:
- *   apps/web/public/video/proposito.mp4  (sección "Nuestro propósito", con sonido apagado)
+ * Hace los dos videos de la página con ffmpeg a partir de las fotos reales del Mercado Grau
+ * (scripts/video/originales):
+ *   apps/web/public/video/proposito.mp4  (sección "Nuestro propósito", sin sonido)
  *   apps/web/public/video/fondo.mp4      (fondo del inicio, en bucle)
  *   apps/web/public/video/fondo.jpg      (imagen fija mientras carga el video / con "menos movimiento")
+ *   apps/web/public/video/proposito.jpg  (portada del video)
  *
  * Los textos del video "Nuestro propósito" NO se queman en la imagen: la página los pone encima,
  * sincronizados con el tiempo (ver apps/web/src/lib/contenido.ts → PROPOSITO). Así se leen nítidos,
  * con las letras de la marca, y también los leen los lectores de pantalla.
  *
- * Para cambiar las fotos por fotos propias (por ejemplo de tu mamá en el Mercado Grau): pon tus archivos
- * en scripts/video/.cache/ con los mismos nombres (frutas.jpg, verduras.jpg…) y vuelve a correr:
+ * Para cambiar fotos: reemplaza los archivos de scripts/video/originales (o cambia ORDEN abajo) y corre:
  *   node scripts/video/hacer-videos.mjs
- *
  * Requiere ffmpeg instalado.
  */
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { mkdirSync, readdirSync } from "node:fs";
+import { dirname, join, parse } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const aqui = dirname(fileURLToPath(import.meta.url));
-const cache = join(aqui, ".cache");
+const originales = join(aqui, "originales");
 const salida = join(aqui, "../../apps/web/public/video");
-mkdirSync(cache, { recursive: true });
 mkdirSync(salida, { recursive: true });
 
-// Fotos de Pexels (uso libre). Si ya existe el archivo en .cache, se usa ese.
-const FOTOS = {
-  frutas: 35244807,
-  verduras: 33554298,
-  papas: 27567600,
-  huevos: 11750605,
-  abarrotes: 1393382,
-  carnes: 18882519,
-  pollo: 13524831,
-  hierbas: 6102658,
-};
-
-async function asegurar(nombre, id) {
-  const f = join(cache, `${nombre}.jpg`);
-  if (existsSync(f)) return f;
-  const r = await fetch(`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1800`);
-  if (!r.ok) throw new Error(`${nombre}: ${r.status}`);
-  writeFileSync(f, Buffer.from(await r.arrayBuffer()));
-  return f;
-}
+// nombre (sin extensión) -> ruta del archivo original
+const archivos = Object.fromEntries(readdirSync(originales).map((f) => [parse(f).name, join(originales, f)]));
+// Estas dos se usan ya recortadas (sin el cartel con teléfono del puesto): salen de preparar-fotos.mjs.
+archivos.papas = join(salida, "../fotos/papas.webp");
+archivos.pollo = join(salida, "../fotos/pollo.webp");
 
 /**
  * Montaje con "Ken Burns" (un acercamiento lento) y fundidos entre fotos.
@@ -53,7 +37,7 @@ async function asegurar(nombre, id) {
 function montaje({ orden, archivos, ancho, alto, fps, porFoto, fundido, crf, destino, cierraEnBucle }) {
   const lista = cierraEnBucle ? [...orden, orden[0]] : orden;
   const frames = Math.round(porFoto * fps);
-  const entradas = lista.flatMap((n) => ["-loop", "1", "-t", String(porFoto + 1), "-i", archivos[n]]);
+  const entradas = lista.flatMap((n) => ["-i", archivos[n]]); // una sola imagen: zoompan genera todos los cuadros
 
   const partes = lista.map((_, i) => {
     const acerca = i % 2 === 0;
@@ -112,16 +96,13 @@ function montaje({ orden, archivos, ancho, alto, fps, porFoto, fundido, crf, des
   return total;
 }
 
-const archivos = {};
-for (const [n, id] of Object.entries(FOTOS)) archivos[n] = await asegurar(n, id);
-
 // 1) Nuestro propósito: ocho fotos, una frase por foto (los tiempos están en PROPOSITO).
-const ordenProposito = ["frutas", "verduras", "papas", "huevos", "abarrotes", "carnes", "pollo", "hierbas"];
+const ordenProposito = ["grau", "techo", "pasillo", "ajos", "papas", "pollo", "pescados", "bolsa"];
 const t1 = montaje({
   orden: ordenProposito,
   archivos,
-  ancho: 1280,
-  alto: 720,
+  ancho: 960,
+  alto: 540,
   fps: 25,
   porFoto: 4.2,
   fundido: 1,
@@ -131,9 +112,8 @@ const t1 = montaje({
 });
 console.log("proposito.mp4", t1.toFixed(1), "s (cada foto entra cada", (4.2 - 1).toFixed(1), "s)");
 
-// 2) Fondo del inicio: más pequeño y más lento, en bucle sin corte.
-// Sin carnes ni pollo: detrás del título, lo crudo se ve poco apetitoso.
-const ordenFondo = ["frutas", "verduras", "papas", "huevos", "hierbas", "abarrotes"];
+// 2) Fondo del inicio: más lento y suave, en bucle sin corte. Solo fotos sin carteles con precio.
+const ordenFondo = ["frutas", "pasillo", "papas", "ajos", "techo", "grau"];
 const t2 = montaje({
   orden: ordenFondo,
   archivos,
@@ -148,10 +128,7 @@ const t2 = montaje({
 });
 console.log("fondo.mp4", t2.toFixed(1), "s");
 
-// 3) Imagen fija del fondo (primer cuadro).
-execFileSync(
-  "ffmpeg",
-  ["-y", "-loglevel", "error", "-i", join(salida, "fondo.mp4"), "-frames:v", "1", "-q:v", "5", join(salida, "fondo.jpg")],
-  { stdio: "inherit" },
-);
+// 3) Imágenes fijas (primer cuadro del fondo y un cuadro del propósito).
+execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", join(salida, "fondo.mp4"), "-frames:v", "1", "-q:v", "5", join(salida, "fondo.jpg")], { stdio: "inherit" });
+execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-ss", "1.2", "-i", join(salida, "proposito.mp4"), "-frames:v", "1", "-q:v", "5", join(salida, "proposito.jpg")], { stdio: "inherit" });
 console.log("listo");
