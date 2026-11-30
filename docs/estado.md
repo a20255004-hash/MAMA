@@ -67,6 +67,14 @@
 - **Bolsas**: la bolsa de Illa copia la real (cuadros azules, tres franjas de colores, asas blancas) y la foto real de la bolsa va junto al formulario de pedido.
 - **Hierbas**: ya hay foto propia (puesto de verduras de hoja y hierbas). No se usaron las de pasillo con limones, Caja Tacna ni puestos con globos: muestran precios, teléfonos o el logo de una entidad financiera.
 
+## Sexta tanda: portada, manifiesto, Quiénes somos e Illa
+
+- **Portada**: el fondo ya no es blanco liso: es un amanecer cálido (sol, hoja y durazno). El video de fondo va desenfocado a propósito, como luz suave: las fotos de origen son de 400–700 px y no dan para 2K reales, así que mostrarlas grandes siempre se vería borroso. Se usa solo la versión de 720p (carga más rápido). Para fotos realmente nítidas hay que volver a tomarlas con el celular, en horizontal y con buena luz.
+- **Manifiesto**: ya no va todo en mayúsculas; el texto se enciende y se queda encendido, con las frases clave resaltadas, y van apareciendo fotos reales del recorrido (entrada del Grau, pasillo, bolsa). Se corrigió un fallo que apagaba de nuevo el texto al final del recorrido.
+- **Quiénes somos**: collage de fotos en arco (el arco es el amanecer), sello giratorio "Illari significa amanecer en quechua", frases resaltadas y tres principios con foto. **Quién compra**: cada criterio lleva su miniatura.
+- **Tipografía**: mayúsculas solo en los titulares de la portada y las palabras gigantes; el resto en minúsculas.
+- **Illa rediseñada**: sin el "temblor de lápiz" (era lo que la hacía ver mal dibujada); proporciones limpias, ojos grandes con brillo, trenzas con lazos, manos abiertas y un solcito en el mandil. Cambia en la web, en la app y en el panel (comparten el dibujo).
+
 ## Todavía no existe (se hará por fases)
 
 - Reportes y gráficos (ventas, ganancia por mes, clientes frecuentes) y cajas por compradora.

@@ -22,9 +22,8 @@ export function FondoVideo({ className }: { className?: string }) {
   useEffect(() => {
     const c = (navigator as Navigator & { connection?: ConexionLenta }).connection;
     if (c?.saveData || c?.effectiveType === "slow-2g" || c?.effectiveType === "2g") setSoloImagen(true);
-    const grande = window.matchMedia("(min-width: 900px)").matches;
-    const buena = !c?.effectiveType || c.effectiveType === "4g";
-    setArchivo(grande && buena ? "fondo.mp4" : "fondo-sd.mp4");
+    // El fondo va desenfocado a propósito (las fotos de origen son pequeñas): con 720p alcanza y la página carga mucho más rápido.
+    setArchivo("fondo-sd.mp4");
   }, []);
 
   useEffect(() => {

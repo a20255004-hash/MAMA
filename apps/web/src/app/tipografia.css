@@ -34,19 +34,15 @@ body {
   font-stretch: 100%;
 }
 
-/* Titulares grandes en mayúsculas, como en la referencia */
+/* En mayúsculas solo los titulares de portada y las palabras gigantes decorativas, como en la referencia.
+   Los títulos de sección, los párrafos y las frases van en minúsculas: se leen mejor y se sienten más cálidos. */
 .acto__titulo,
-.titulo-2,
-.pasos__paso,
 .acto--dos,
 .acto--tres,
 .quien__cinta,
-.quien__titulo,
 .bienvenida__titulo,
-.manifiesto__palabras,
 .trae__palabra,
 .gigante__fila > span,
-.proposito__frase,
 .mosaico__fondo {
   text-transform: uppercase;
 }

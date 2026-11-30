@@ -1,0 +1,477 @@
+/* Capa visual: portada con amanecer, manifiesto y "Quiénes somos" con fotos reales ------------------------------
+   Idea: el arco del amanecer. Las fotos del mercado van en arcos, polaroids y círculos, con marcador
+   amarillo en las frases clave. Se carga al final: solo suma o sobreescribe lo necesario. Todos los fondos son claros. */
+
+/* Marcador: resalta frases clave, como subrayadas con un resaltador */
+.resalte,
+.manifiesto__palabras .marca {
+  color: inherit;
+  background: linear-gradient(transparent 58%, color-mix(in srgb, var(--sol) 62%, transparent) 58%);
+  border-radius: 0.2em;
+  padding-inline: 0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* En el manifiesto cada palabra lleva su propio espacio: el marcador no agrega aire extra */
+.manifiesto__palabras .marca {
+  padding-inline: 0;
+}
+
+/* Polaroid: foto con marco blanco y una leyenda a mano */
+.pola {
+  margin: 0;
+  padding: 0.5rem 0.5rem 0;
+  background: #fff;
+  border-radius: 0.4rem;
+  box-shadow:
+    0 1px 2px rgb(60 30 5 / 0.14),
+    0 18px 38px rgb(75 40 10 / 0.22);
+}
+
+.pola img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.pola figcaption {
+  padding: 0.3rem 0.25rem 0.45rem;
+  font-family: var(--f-mano);
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.5rem);
+  line-height: 1.1;
+  color: var(--accion-osc);
+}
+
+/* Portada: un amanecer de verdad en lugar de un blanco liso ------------------------------------------------ */
+
+.historia__escena {
+  background:
+    radial-gradient(52rem 34rem at 82% 14%, #ffe7a0 0%, rgb(255 231 160 / 0) 64%),
+    radial-gradient(46rem 30rem at 8% 100%, #cfe6b6 0%, rgb(207 230 182 / 0) 66%),
+    radial-gradient(40rem 26rem at 50% 118%, #ffd9b0 0%, rgb(255 217 176 / 0) 70%),
+    linear-gradient(180deg, #fff2d4 0%, #fcf3dd 52%, #eef3dc 100%);
+}
+
+/* El video va como luz suave y desenfocado (las fotos de origen son pequeñas: así no se nota el pixelado). */
+.historia__video {
+  opacity: 0.24;
+  filter: blur(10px) saturate(1.3) brightness(1.08);
+  transform: scale(1.08);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 66% 46%, #000 18%, transparent 80%);
+  mask-image: radial-gradient(ellipse 85% 75% at 66% 46%, #000 18%, transparent 80%);
+}
+
+/* Manifiesto: texto + fotos que aparecen con la lectura ---------------------------------------------------- */
+
+.manifiesto--vivo {
+  min-height: 260svh;
+  background: linear-gradient(180deg, #fff2d4 0%, var(--calida) 24%, var(--fondo) 100%);
+}
+
+.manifiesto--vivo .manifiesto__marco {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: var(--e-4);
+  padding: 5rem var(--margen) var(--e-5);
+}
+
+.manifiesto--vivo .manifiesto__marco > .manifiesto__texto,
+.manifiesto--vivo .manifiesto__marco > .manifiesto__fotos {
+  max-width: none;
+  margin-inline: 0;
+}
+
+.manifiesto__texto .titulo-2 {
+  max-width: 14ch;
+  margin-inline: 0;
+}
+
+.manifiesto__texto .manifiesto__palabras {
+  max-width: 36rem;
+  margin-top: var(--e-4);
+  margin-inline: 0;
+  font-size: clamp(1.05rem, 4.2vw, 1.3rem);
+  line-height: 1.45;
+  font-weight: 500;
+  color: var(--tinta);
+}
+
+.manifiesto__fotos {
+  position: relative;
+  width: 100%;
+  height: 17.5rem;
+  margin-top: var(--e-3);
+}
+
+.manifiesto__fotos .pola {
+  position: absolute;
+  width: 54%;
+}
+
+/* En el manifiesto las fotos se apilan: la leyenda va como una etiqueta arriba para que nunca quede tapada */
+.manifiesto__fotos .pola {
+  padding-bottom: 0.5rem;
+}
+
+.manifiesto__fotos .pola figcaption {
+  position: absolute;
+  top: -0.85rem;
+  left: 0.7rem;
+  padding: 0.1rem 0.8rem 0.25rem;
+  border-radius: 999px;
+  background: var(--calida);
+  box-shadow: var(--sombra);
+  transform: rotate(-2deg);
+  white-space: nowrap;
+}
+
+.pola--uno {
+  top: 0;
+  left: 0;
+}
+
+.pola--dos {
+  top: 2.4rem;
+  left: auto;
+  right: 0;
+}
+
+.pola--tres {
+  top: 7.4rem;
+  left: 12%;
+  right: auto;
+}
+
+.manifiesto__bolsa {
+  position: absolute;
+  right: 0;
+  bottom: -0.25rem;
+  width: 30%;
+  height: auto;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+@media (min-width: 62rem) {
+  .manifiesto--vivo .manifiesto__marco {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-content: center;
+    gap: var(--e-8);
+    align-items: center;
+    padding: 5.5rem max(var(--margen), calc((100% - var(--ancho)) / 2)) var(--e-6);
+  }
+
+  .manifiesto__texto .manifiesto__palabras {
+    margin-top: var(--e-5);
+    font-size: clamp(1.3rem, 0.9rem + 1.1vw, 1.75rem);
+    line-height: 1.42;
+  }
+
+  .manifiesto__fotos {
+    justify-self: center;
+    width: auto;
+    height: min(34rem, 68svh);
+    aspect-ratio: 30 / 34;
+  }
+
+  .manifiesto__fotos .pola {
+    width: 68%;
+  }
+
+  .pola--uno {
+    top: 0;
+    left: 0;
+  }
+
+  .pola--dos {
+    top: 30%;
+    left: auto;
+    right: 0;
+    width: 62%;
+  }
+
+  .pola--tres {
+    top: auto;
+    bottom: 0;
+    left: 6%;
+    right: auto;
+    width: 66%;
+  }
+
+  .manifiesto__bolsa {
+    right: -2%;
+    bottom: 2%;
+    width: 36%;
+  }
+}
+
+/* Quiénes somos: collage en arco + principios con foto ----------------------------------------------------- */
+
+.somos--vivo {
+  gap: var(--e-8);
+  background: var(--fondo);
+}
+
+.somos--vivo .somos__cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e-7);
+  align-items: center;
+}
+
+.somos__columna .titulo-2 {
+  max-width: 16ch;
+}
+
+.somos--vivo .somos__texto {
+  gap: var(--e-4);
+  max-width: 36rem;
+  margin-top: var(--e-5);
+  font-size: var(--t-lg);
+}
+
+.somos--vivo .somos__texto p:first-child {
+  font-size: var(--t-xl);
+  line-height: 1.32;
+  font-weight: 500;
+}
+
+.somos__collage {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 34rem);
+  aspect-ratio: 1 / 1.08;
+}
+
+.somos__arco {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 66%;
+  height: 84%;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 999px 999px 1.5rem 1.5rem;
+  background: var(--amanecer);
+  box-shadow: 0 22px 48px rgb(75 40 10 / 0.24);
+}
+
+.somos__arco img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 30% 60%;
+}
+
+.somos__arco figcaption {
+  position: absolute;
+  left: 0.75rem;
+  right: 30%;
+  bottom: 0.75rem;
+  padding: 0.3rem 0.9rem 0.4rem;
+  border-radius: 1.2rem;
+  background: var(--calida);
+  color: var(--accion-osc);
+  font-family: var(--f-mano);
+  font-size: clamp(1.05rem, 0.9rem + 0.6vw, 1.4rem);
+  line-height: 1.15;
+  text-align: center;
+  box-shadow: var(--sombra);
+}
+
+.somos__collage .somos__pola {
+  position: absolute;
+  top: 6%;
+  right: 0;
+  width: 40%;
+}
+
+.somos__redonda {
+  position: absolute;
+  right: 4%;
+  bottom: 3%;
+  width: 46%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 6px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 18px 40px rgb(75 40 10 / 0.26);
+}
+
+.somos__redonda img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.somos__sello {
+  position: absolute;
+  left: 2%;
+  bottom: -7%;
+  display: grid;
+  place-items: center;
+  width: clamp(6rem, 24%, 8rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--calida);
+  color: var(--accion-osc);
+  box-shadow: var(--sombra);
+}
+
+.somos__sello > svg {
+  grid-area: 1 / 1;
+}
+
+.somos__sello-giro {
+  width: 100%;
+  height: 100%;
+  animation: somos-gira 28s linear infinite;
+}
+
+.somos__sello-sol {
+  width: 32%;
+  height: auto;
+}
+
+@keyframes somos-gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Los tres principios: tarjetas de distinta altura, cada una con su foto en arco */
+.somos--vivo .somos__principios {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e-5);
+  align-items: start;
+}
+
+.somos--vivo .somos__principios li {
+  overflow: hidden;
+  padding: 0;
+  border-top: 0;
+  border-radius: 1.75rem;
+  background: var(--tarjeta-a);
+}
+
+.somos--vivo .somos__principios li:nth-child(2) {
+  background: var(--tarjeta-c);
+}
+
+.somos--vivo .somos__principios li:nth-child(3) {
+  background: var(--tarjeta-d);
+}
+
+.somos--vivo .somos__principios li > img {
+  display: block;
+  width: 100%;
+  height: 11rem;
+  object-fit: cover;
+  border-radius: 999px 999px 0 0;
+}
+
+/* En la foto del pasillo se muestra la parte de abajo: lo que importa son las verduras */
+.somos--vivo .somos__principios li:first-child > img {
+  object-position: 50% 100%;
+}
+
+.somos__principio-texto {
+  padding: var(--e-4) var(--e-5) var(--e-5);
+}
+
+.somos--vivo .somos__principios h3 {
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.somos--vivo .somos__principios p {
+  max-width: 24rem;
+  color: var(--tinta);
+  opacity: 0.82;
+}
+
+@media (min-width: 56rem) {
+  .somos--vivo .somos__principios {
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: var(--e-5);
+  }
+
+  .somos--vivo .somos__principios li:nth-child(2) {
+    margin-top: var(--e-7);
+  }
+
+  .somos--vivo .somos__principios li:nth-child(3) {
+    margin-top: var(--e-4);
+  }
+
+  .somos--vivo .somos__principios li > img {
+    height: 13rem;
+  }
+}
+
+@media (min-width: 62rem) {
+  .somos--vivo .somos__cuerpo {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--e-8);
+  }
+}
+
+/* Quién compra: criterios con su foto ---------------------------------------------------------------------- */
+
+.quien__lista {
+  gap: var(--e-4);
+  margin-top: var(--e-6);
+  border-bottom: 0;
+}
+
+.quien__lista li {
+  grid-template-columns: 4.75rem minmax(0, 1fr);
+  gap: var(--e-4);
+  align-items: center;
+  padding: var(--e-3) var(--e-4) var(--e-3) var(--e-3);
+  border: 1px solid var(--linea);
+  border-radius: 1.5rem;
+  background: var(--fondo);
+  box-shadow: var(--sombra);
+}
+
+.quien__miniatura {
+  display: block;
+  width: 4.75rem;
+  height: 5.5rem;
+  object-fit: cover;
+  border-radius: 999px 999px 0.9rem 0.9rem;
+}
+
+.quien__lista h3 {
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 56rem) {
+  .quien__lista li {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: var(--e-5);
+    align-items: center;
+    padding: var(--e-4) var(--e-5) var(--e-4) var(--e-4);
+  }
+
+  .quien__miniatura {
+    width: 6.5rem;
+    height: 7.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .somos__sello-giro {
+    animation: none;
+  }
+}

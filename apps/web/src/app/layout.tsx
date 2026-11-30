@@ -9,6 +9,7 @@ import "./interactivo.css";
 import "./video.css";
 import "./fotos.css";
 import "./tipografia.css";
+import "./vivo.css";
 
 // Letra pedida por la dueña: la de landonorris.com, que es Mona Sans (variable: peso 200–900 y ancho 75–125).
 // Titulares en mayúsculas pesadas y texto en peso normal; Caveat queda como toque a mano.
