@@ -44,6 +44,9 @@ export function mensajeDeError(e: unknown): string {
   if (t.includes("password should be at least")) return "La clave debe tener al menos 8 caracteres.";
   if (t.includes("email") && t.includes("invalid")) return "Ese correo no parece válido. Revísalo e inténtalo otra vez.";
   if (t.includes("signup") && t.includes("disabled")) return "Por ahora no se pueden crear cuentas nuevas.";
+  if (t.includes("signups not allowed") || t.includes("user not found"))
+    return "No encontramos una cuenta con ese correo. Revisa que sea el mismo con el que te registraste.";
+  if (t.includes("for security purposes")) return "Espera un minuto antes de pedir otro enlace.";
   if (t.includes("rate limit") || t.includes("too many"))
     return "Hiciste muchos intentos seguidos. Espera unos minutos y vuelve a probar.";
   if (t.includes("failed to fetch") || t.includes("networkerror") || t.includes("load failed"))

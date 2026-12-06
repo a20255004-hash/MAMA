@@ -69,6 +69,18 @@ export async function pedirRecuperacion(email: string, volverA: string): Promise
   if (error) throw new Error(error.message);
 }
 
+/**
+ * Entrar sin clave: manda al correo un enlace de un solo uso. Solo sirve para cuentas que ya existen
+ * (`shouldCreateUser: false`), así que nadie puede crearse una cuenta nueva desde aquí.
+ */
+export async function pedirEnlaceDeAcceso(email: string, volverA: string): Promise<void> {
+  const { error } = await clienteConSesion().auth.signInWithOtp({
+    email: email.trim(),
+    options: { shouldCreateUser: false, emailRedirectTo: volverA },
+  });
+  if (error) throw new Error(error.message);
+}
+
 export async function cambiarClave(clave: string): Promise<void> {
   const { error } = await clienteConSesion().auth.updateUser({ password: clave });
   if (error) throw new Error(error.message);
