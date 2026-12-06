@@ -1,0 +1,35 @@
+name: Mantener despierta la base de datos
+
+# Supabase pausa los proyectos del plan gratuito cuando casi no tienen uso durante 7 días.
+# Esta tarea hace unas pocas lecturas públicas cada día para que Illari no se quede sin actividad.
+# Usa la clave publicable, que es pública por diseño (la misma que lleva la página).
+# Aviso: en repositorios públicos, GitHub apaga las tareas programadas si el repositorio pasa
+# 60 días sin cambios; se vuelven a encender desde la pestaña Actions.
+# La única garantía de que nunca se pause es el plan Pro de Supabase.
+
+on:
+  schedule:
+    - cron: "17 7,13,19 * * *" # 02:17, 08:17 y 14:17 en Perú
+  workflow_dispatch:
+  push: # además corre una vez cuando se cambia este archivo, para comprobar que funciona
+    branches: [main]
+    paths: [".github/workflows/mantener-supabase.yml"]
+
+permissions: {}
+
+jobs:
+  despertar:
+    runs-on: ubuntu-latest
+    env:
+      URL: https://zpkluwhkjdpdyaoyiact.supabase.co
+      CLAVE: sb_publishable_E75uG1GagVAj1RrPmqRJ7A_9Uq2sXzI
+    steps:
+      - name: Leer datos públicos
+        run: |
+          for tabla in ciudades mercados paquetes; do
+            curl --fail --silent --show-error --retry 3 --max-time 30 \
+              -H "apikey: $CLAVE" \
+              -o /dev/null \
+              "$URL/rest/v1/$tabla?select=id&limit=1"
+            echo "Leído: $tabla"
+          done
