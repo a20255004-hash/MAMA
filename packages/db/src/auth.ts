@@ -1,4 +1,4 @@
-import type { Session } from "@supabase/supabase-js";
+import type { AuthChangeEvent, Session } from "@supabase/supabase-js";
 import { clienteConSesion, ok } from "./cliente";
 import type { Perfil } from "./tipos";
 
@@ -43,9 +43,12 @@ export async function sesionActual(): Promise<Session | null> {
   return data.session;
 }
 
-/** Avisa cada vez que alguien entra o sale. Devuelve la función para dejar de escuchar. */
-export function alCambiarSesion(f: (s: Session | null) => void): () => void {
-  const { data } = clienteConSesion().auth.onAuthStateChange((_evento, s) => f(s));
+/**
+ * Avisa cada vez que alguien entra o sale (y con qué motivo: por ejemplo, "PASSWORD_RECOVERY" cuando
+ * llega desde el enlace del correo para elegir una clave nueva). Devuelve la función para dejar de escuchar.
+ */
+export function alCambiarSesion(f: (s: Session | null, evento: AuthChangeEvent) => void): () => void {
+  const { data } = clienteConSesion().auth.onAuthStateChange((evento, s) => f(s, evento));
   return () => data.subscription.unsubscribe();
 }
 

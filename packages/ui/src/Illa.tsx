@@ -190,8 +190,14 @@ function BolsaMalla({ x, y }: { x: number; y: number }) {
 export function Illa({
   gesto = "saluda",
   titulo,
+  sinNaranjas = false,
   ...props
-}: { gesto?: GestoIlla; titulo?: string } & SVGProps<SVGSVGElement>) {
+}: {
+  gesto?: GestoIlla;
+  titulo?: string;
+  /** Quita la bolsa de malla con naranjas del gesto "saluda" (la app de clientes la usa así). */
+  sinNaranjas?: boolean;
+} & SVGProps<SVGSVGElement>) {
   const id = useId();
   const boca = `${id}-boca`;
   const rubor = `${id}-rubor`;
@@ -294,7 +300,7 @@ export function Illa({
       {gesto === "saluda" && (
         <g>
           <BolsaAguayo x={24} y={282} id={id} />
-          <BolsaMalla x={80} y={266} />
+          {!sinNaranjas && <BolsaMalla x={80} y={266} />}
           <Mano x={56} y={258} />
         </g>
       )}

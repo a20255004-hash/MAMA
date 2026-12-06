@@ -56,7 +56,7 @@ export default function Inicio() {
     <div className="apilado apilado--grande">
       <div className="saludo">
         <div className="avatar-illa" aria-hidden="true">
-          <Illa gesto="saluda" />
+          <Illa gesto="saluda" sinNaranjas />
         </div>
         <div>
           <p className="t-mano saludo__mano">

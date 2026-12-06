@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { clienteWeb } from "./cliente";
+import { normalizarCelular } from "./formato";
 import type { Modalidad, Recepcion } from "./tipos";
 
 /** Ciudad con la que opera el negocio hoy. Las demás se agregan como datos. */
@@ -26,7 +27,7 @@ export const solicitudSchema = z.object({
     .max(80, "Ese nombre es muy largo; ponlo más cortito."),
   celular: z
     .string()
-    .transform((v) => v.replace(/\D/g, "").replace(/^51(?=9\d{8}$)/, ""))
+    .transform(normalizarCelular)
     .pipe(z.string().regex(/^9\d{8}$/, "Revisa tu celular: son 9 dígitos y empieza con 9.")),
   modalidad: z.enum(MODALIDADES, { message: "Cuéntanos cómo quieres comprar." }),
   recepcion: z.enum(RECEPCIONES, { message: "Dinos dónde te lo entregamos." }),
@@ -103,7 +104,7 @@ export const reclamoSchema = z.object({
   documentoNumero: z.string().trim().regex(/^[A-Za-z0-9]{6,15}$/, "Revisa el número de tu documento."),
   celular: z
     .string()
-    .transform((v) => v.replace(/\D/g, "").replace(/^51(?=9\d{8}$)/, ""))
+    .transform(normalizarCelular)
     .pipe(z.string().regex(/^9\d{8}$/, "Revisa tu celular: son 9 dígitos y empieza con 9.")),
   correo: z.string().trim().email("Revisa tu correo.").max(120),
   domicilio: z.string().trim().min(5, "Escribe tu domicilio.").max(200),

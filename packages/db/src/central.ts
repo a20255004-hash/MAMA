@@ -9,12 +9,14 @@ import type {
   EstadoSolicitud,
   Hogar,
   Item,
+  Modalidad,
   Movimiento,
   NotaInterna,
   Pedido,
   PedidoConHogar,
   Perfil,
   Producto,
+  Recepcion,
   Reclamacion,
   ResumenMes,
   Rol,
@@ -40,31 +42,69 @@ export async function marcarSolicitud(id: string, estado: EstadoSolicitud): Prom
 
 /** Convierte una solicitud de la web en cliente + pedido. Si el celular ya existe, reutiliza ese hogar. */
 export async function convertirSolicitud(s: Solicitud): Promise<Pedido> {
-  const sb = clienteConSesion();
-  let hogar = ok(
-    await sb.from("hogares").select("*").eq("ciudad_id", s.ciudad_id).eq("celular", s.celular).limit(1).maybeSingle(),
-  ) as Hogar | null;
-  if (!hogar) {
-    hogar = ok(
-      await sb.from("hogares").insert({ ciudad_id: s.ciudad_id, nombre: s.nombre, celular: s.celular }).select("*").single(),
-    ) as Hogar;
-  }
-  const pedido = ok(
-    await sb
-      .from("pedidos")
-      .insert({
-        ciudad_id: s.ciudad_id,
-        hogar_id: hogar.id,
-        solicitud_id: s.id,
-        modalidad: s.modalidad,
-        recepcion: s.recepcion,
-        notas_cliente: s.mensaje,
-      })
-      .select("*")
-      .single(),
-  ) as Pedido;
+  const hogar = (await hogaresPorCelular(s.ciudad_id, s.celular))[0] ?? (await crearHogar(s.ciudad_id, s.nombre, s.celular));
+  const pedido = await crearPedido({
+    ciudad_id: s.ciudad_id,
+    hogar_id: hogar.id,
+    solicitud_id: s.id,
+    modalidad: s.modalidad,
+    recepcion: s.recepcion,
+    notas_cliente: s.mensaje,
+  });
   await marcarSolicitud(s.id, "convertida");
   return pedido;
+}
+
+// Pedidos que anota el equipo (WhatsApp o llamada) ----------------------------------------------
+// Quién puede hacerlo lo decide la seguridad por filas: solo la administración, y en su ciudad,
+// puede crear un hogar sin cuenta o un pedido para un hogar ajeno.
+
+/** Hogares ya registrados con ese celular en la ciudad, del más antiguo al más nuevo. */
+export async function hogaresPorCelular(ciudadId: string, celular: string): Promise<Hogar[]> {
+  return ok(
+    await clienteConSesion().from("hogares").select("*").eq("ciudad_id", ciudadId).eq("celular", celular).order("creado_en").limit(5),
+  ) as Hogar[];
+}
+
+async function crearHogar(ciudadId: string, nombre: string, celular: string): Promise<Hogar> {
+  return ok(
+    await clienteConSesion().from("hogares").insert({ ciudad_id: ciudadId, nombre, celular }).select("*").single(),
+  ) as Hogar;
+}
+
+async function crearPedido(
+  fila: Pick<Pedido, "ciudad_id" | "hogar_id" | "modalidad" | "recepcion" | "notas_cliente"> & { solicitud_id?: string },
+): Promise<Pedido> {
+  return ok(await clienteConSesion().from("pedidos").insert(fila).select("*").single()) as Pedido;
+}
+
+export type PedidoAnotado = {
+  ciudadId: string;
+  celular: string;
+  /** Solo se usa si el celular todavía no tiene hogar. */
+  nombre: string;
+  modalidad: Modalidad;
+  recepcion: Recepcion;
+  nota: string;
+  /** Cuál hogar usar cuando el mismo celular tiene más de uno. */
+  hogarId?: string;
+};
+
+/**
+ * Anota un pedido sin que el cliente tenga cuenta. Vuelve a buscar el celular justo antes de
+ * guardar: si el hogar ya existe (o quedó creado en un intento anterior) no se duplica.
+ */
+export async function anotarPedido(d: PedidoAnotado): Promise<Pedido> {
+  const existentes = await hogaresPorCelular(d.ciudadId, d.celular);
+  const hogar =
+    existentes.find((h) => h.id === d.hogarId) ?? existentes[0] ?? (await crearHogar(d.ciudadId, d.nombre.trim(), d.celular));
+  return crearPedido({
+    ciudad_id: d.ciudadId,
+    hogar_id: hogar.id,
+    modalidad: d.modalidad,
+    recepcion: d.recepcion,
+    notas_cliente: d.nota.trim(),
+  });
 }
 
 // Pedidos --------------------------------------------------------------------------------------

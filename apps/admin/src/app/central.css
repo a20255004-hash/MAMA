@@ -310,6 +310,77 @@
   font-weight: 600;
 }
 
+/* Anotar un pedido que llega por WhatsApp o llamada --------------------------------- */
+
+.anotar {
+  width: min(100%, 38rem);
+}
+
+.anotar .formulario {
+  gap: var(--e-6);
+}
+
+.anotar .campo input {
+  min-height: 3.5rem;
+  font-size: var(--t-lg);
+}
+
+.anotar legend {
+  margin-bottom: var(--e-3);
+  padding: 0;
+}
+
+.anotar .opciones {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+.anotar .opcion {
+  align-items: center;
+  min-height: 3.5rem;
+}
+
+.anotar .opcion input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+}
+
+.anotar .opcion > span {
+  display: block;
+  min-width: 0;
+  color: var(--tinta);
+  font-size: var(--t-base);
+  overflow-wrap: anywhere;
+}
+
+.anotar .opcion > span > span {
+  display: block;
+  color: var(--tinta-suave);
+  font-size: var(--t-sec);
+}
+
+.casa-conocida {
+  display: grid;
+  gap: var(--e-1);
+  padding: var(--e-4);
+  border-radius: var(--r-grande);
+  background: var(--fresca);
+  overflow-wrap: anywhere;
+}
+
+.casa-conocida__nombre {
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  font-size: var(--t-xl);
+  line-height: 1.15;
+}
+
+/* El aviso se lee solo cuando aparece; vacío no debe dejar hueco. */
+.anotar [role="status"]:empty {
+  position: absolute;
+}
+
 /* Modo compras: pensado para usarse de pie, en el mercado, con el celular ------------- */
 
 .compra-pedido {

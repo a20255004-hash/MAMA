@@ -19,6 +19,7 @@ import {
   type PreferenciaHogar,
   type Sustitucion,
 } from "@illari/db";
+import { ClaveNueva } from "@/componentes/ClaveNueva";
 import { ErrorAviso } from "@/componentes/Comunes";
 import { useSesion } from "@/componentes/Sesion";
 
@@ -368,6 +369,7 @@ export default function MiCasa() {
         <h2 id="h-cuenta" className="t-titulo">
           Mi cuenta
         </h2>
+        <ClaveNueva titulo="Cambiar mi clave" />
         <button type="button" className="boton boton--borde" style={{ justifySelf: "start" }} onClick={() => void cerrarSesion()}>
           Cerrar sesión
         </button>

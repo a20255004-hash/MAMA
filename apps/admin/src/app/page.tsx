@@ -89,7 +89,11 @@ function Hoy() {
 
   return (
     <div className="apilado apilado--grande">
-      <Cabeza titulo="Hoy" />
+      <Cabeza titulo="Hoy">
+        <Link href="/pedidos/nuevo/" className="boton boton--accion">
+          Anotar pedido
+        </Link>
+      </Cabeza>
       <ErrorAviso mensaje={error} />
 
       <div className="cifras">

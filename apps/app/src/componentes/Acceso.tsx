@@ -64,7 +64,7 @@ export function Acceso() {
     <main className="acceso">
       <aside className="acceso__lado" aria-hidden="true">
         <div className="acceso__sol" />
-        <Illa gesto="saluda" className="acceso__illa" />
+        <Illa gesto="saluda" sinNaranjas className="acceso__illa" />
       </aside>
 
       <div className="acceso__caja">

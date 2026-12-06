@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { alCambiarSesion, asegurarHogar, miPerfil, salir, sesionActual, type Hogar, type Perfil } from "@illari/db";
 import { Acceso } from "./Acceso";
+import { ClaveNueva } from "./ClaveNueva";
 import { Marco } from "./Marco";
 import { Cargando } from "./Comunes";
 
@@ -28,11 +29,19 @@ export function useSesion(): Contexto {
   return c;
 }
 
-type Interno = { estado: Estado; recargar: () => Promise<void>; salir: () => Promise<void> };
+type Interno = {
+  estado: Estado;
+  recargar: () => Promise<void>;
+  salir: () => Promise<void>;
+  /** Llegó desde el enlace del correo para elegir una clave nueva. */
+  recuperando: boolean;
+  terminarRecuperacion: () => void;
+};
 const Interna = createContext<Interno | null>(null);
 
 export function ProveedorSesion({ children }: { children: ReactNode }) {
   const [estado, setEstado] = useState<Estado>({ fase: "cargando" });
+  const [recuperando, setRecuperando] = useState(false);
 
   const cargar = useCallback(async () => {
     try {
@@ -59,8 +68,11 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    // El enlace del correo trae `type=recovery` en la dirección; se mira antes de que Supabase la limpie.
+    if (window.location.hash.includes("type=recovery")) setRecuperando(true);
     void cargar();
-    return alCambiarSesion((s) => {
+    return alCambiarSesion((s, evento) => {
+      if (evento === "PASSWORD_RECOVERY") setRecuperando(true);
       if (!s) setEstado({ fase: "fuera" });
       else void cargar();
     });
@@ -68,10 +80,16 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
 
   const cerrar = useCallback(async () => {
     await salir();
+    setRecuperando(false);
     setEstado({ fase: "fuera" });
   }, []);
 
-  const interno = useMemo<Interno>(() => ({ estado, recargar: cargar, salir: cerrar }), [estado, cargar, cerrar]);
+  const terminarRecuperacion = useCallback(() => setRecuperando(false), []);
+
+  const interno = useMemo<Interno>(
+    () => ({ estado, recargar: cargar, salir: cerrar, recuperando, terminarRecuperacion }),
+    [estado, cargar, cerrar, recuperando, terminarRecuperacion],
+  );
   return <Interna.Provider value={interno}>{children}</Interna.Provider>;
 }
 
@@ -107,7 +125,17 @@ export function Compuerta({ children }: { children: ReactNode }) {
   };
   return (
     <Ctx.Provider value={valor}>
-      <Marco>{children}</Marco>
+      <Marco>
+        {i.recuperando ? (
+          <div className="apilado apilado--grande">
+            <h1 className="t-pagina">Elige tu clave nueva</h1>
+            <p className="t-suave">Entraste con el enlace del correo. Elige una clave que recuerdes para la próxima vez.</p>
+            <ClaveNueva titulo="Tu clave nueva" nivel={2} alSaltar={i.terminarRecuperacion} />
+          </div>
+        ) : (
+          children
+        )}
+      </Marco>
     </Ctx.Provider>
   );
 }

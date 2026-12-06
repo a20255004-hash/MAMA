@@ -18,7 +18,7 @@ export function Cargando({ texto = "Un momento…" }: { texto?: string }) {
 export function Vacio({ titulo, children, gesto = "canasta" }: { titulo: string; children?: ReactNode; gesto?: GestoIlla }) {
   return (
     <div className="vacio">
-      <Illa gesto={gesto} style={{ width: "7rem", height: "auto" }} />
+      <Illa gesto={gesto} sinNaranjas style={{ width: "7rem", height: "auto" }} />
       <h2 className="t-seccion" style={{ color: "var(--tinta)" }}>
         {titulo}
       </h2>

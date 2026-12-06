@@ -6,6 +6,15 @@ export function soles(n: number | string | null | undefined): string {
   return `S/ ${Number(n).toLocaleString("es-PE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
+/** Deja solo los 9 dígitos: acepta espacios, guiones y el +51 que se copia desde WhatsApp. */
+export function normalizarCelular(v: string): string {
+  return v.replace(/\D/g, "").replace(/^51(?=9\d{8}$)/, "");
+}
+
+export function celularValido(v: string): boolean {
+  return /^9\d{8}$/.test(v);
+}
+
 export function cantidad(n: number | string): string {
   return Number(n).toLocaleString("es-PE", { maximumFractionDigits: 3 });
 }
