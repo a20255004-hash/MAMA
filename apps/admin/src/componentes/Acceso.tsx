@@ -13,12 +13,33 @@ function urlDeVuelta(): string {
 }
 
 /**
+ * Si la persona llegó desde un enlace del correo que ya no sirve, Supabase deja el motivo en la dirección
+ * (`#error=...&error_code=otp_expired`). Se lee al cargar el archivo, antes de que nada la limpie.
+ */
+const MENSAJE_ENLACE_VENCIDO =
+  "Ese enlace ya se usó o venció: sirve una sola vez, en el aparato donde lo abres primero. Pide uno nuevo aquí abajo y abre solo el correo más reciente.";
+
+function leerErrorDelEnlace(): string | null {
+  if (typeof window === "undefined") return null;
+  const h = window.location.hash;
+  if (!h.includes("error")) return null;
+  const p = new URLSearchParams(h.replace(/^#/, ""));
+  if (!p.get("error") && !p.get("error_code")) return null;
+  return p.get("error_code") === "otp_expired" || p.get("error_code") === "otp_disabled"
+    ? MENSAJE_ENLACE_VENCIDO
+    : "No pudimos abrir ese enlace. Pide uno nuevo e inténtalo otra vez.";
+}
+
+const ERROR_AL_LLEGAR = leerErrorDelEnlace();
+
+/**
  * Entrada del panel: solo para el equipo. Se entra con correo y clave, o sin clave con un enlace que llega
  * al correo (sirve para quien olvidó su clave). Las cuentas nuevas se crean en la app de clientes.
  */
 export function Acceso() {
-  const [modo, setModo] = useState<Modo>("clave");
-  const [error, setError] = useState<string | null>(null);
+  // Si el enlace del correo falló, se abre directo en «entrar con enlace» para pedir otro.
+  const [modo, setModo] = useState<Modo>(ERROR_AL_LLEGAR ? "enlace" : "clave");
+  const [error, setError] = useState<string | null>(ERROR_AL_LLEGAR);
   const [aviso, setAviso] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
 
@@ -42,7 +63,7 @@ export function Acceso() {
       if (modo === "enlace") {
         await pedirEnlaceDeAcceso(email, urlDeVuelta());
         setAviso(
-          "Listo: te enviamos un enlace a tu correo. Ábrelo desde este mismo aparato y entrarás al panel sin clave. Si no lo ves, revisa el spam.",
+          "Listo: te enviamos un enlace a tu correo. Ábrelo una sola vez, en el aparato donde quieres usar el panel, y entrarás sin clave. Si pides otro, usa solo el correo más nuevo. Si no lo ves, revisa el spam.",
         );
       } else {
         await entrar(email, clave);
