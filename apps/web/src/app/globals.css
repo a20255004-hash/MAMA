@@ -1213,13 +1213,25 @@ html[data-bienvenida="vista"] .bienvenida {
 }
 
 .bienvenida__sol-svg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
 }
 
+/* Los rayos giran sobre el centro del sol, sin moverse de lugar (el disco queda quieto encima). */
 .bienvenida__rayos {
-  transform-origin: center;
-  animation: bienvenida-gira 90s linear infinite;
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  animation: bienvenida-gira 70s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bienvenida__rayos {
+    animation: none;
+  }
 }
 
 .bienvenida__suelo {

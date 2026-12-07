@@ -15,8 +15,10 @@ export function Suave() {
   const quieto = useReducedMotion() ?? false;
 
   useEffect(() => {
-    if (quieto) return;
-    const lenis = new Lenis({ lerp: 0.09, smoothWheel: true, anchors: { offset: -64 } });
+    // En pantallas táctiles el desplazamiento nativo ya es suave: no se enciende un ciclo de dibujo extra.
+    if (quieto || window.matchMedia("(pointer: coarse)").matches) return;
+    // lerp más alto = la página responde más rápido a la rueda (0.09 se sentía "pesada").
+    const lenis = new Lenis({ lerp: 0.14, smoothWheel: true, anchors: { offset: -64 } });
     let marco = 0;
     const raf = (t: number) => {
       lenis.raf(t);

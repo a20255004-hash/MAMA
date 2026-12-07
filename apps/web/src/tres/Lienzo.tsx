@@ -3,10 +3,20 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Environment, Lightformer } from "@react-three/drei";
+import { EVENTO_BIENVENIDA_CERRADA, bienvenidaAbierta } from "@/components/Escribiendo";
+
+/** ¿Celular o computadora modesta? Ahí la escena se dibuja con menos detalle para que no se trabe. */
+function equipoModesto(): boolean {
+  if (typeof window === "undefined") return false;
+  const nucleos = navigator.hardwareConcurrency ?? 8;
+  const memoria = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
+  return window.matchMedia("(pointer: coarse)").matches || nucleos <= 4 || memoria <= 4;
+}
 
 /**
  * Lienzo 3D común. Solo dibuja mientras está a la vista, para no gastar
- * batería en celulares cuando la escena quedó fuera de pantalla.
+ * batería en celulares cuando la escena quedó fuera de pantalla. Mientras la bienvenida
+ * lo tapa, dibuja solo cuando algo cambia (así deja lista la escena sin gastar nada de más).
  */
 export function Lienzo({
   children,
@@ -21,6 +31,8 @@ export function Lienzo({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
+  const [tapado, setTapado] = useState(false);
+  const [modesto] = useState(equipoModesto);
 
   useEffect(() => {
     const el = ref.current;
@@ -30,13 +42,21 @@ export function Lienzo({
     return () => o.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (!bienvenidaAbierta()) return;
+    setTapado(true);
+    const alCerrar = () => setTapado(false);
+    window.addEventListener(EVENTO_BIENVENIDA_CERRADA, alCerrar, { once: true });
+    return () => window.removeEventListener(EVENTO_BIENVENIDA_CERRADA, alCerrar);
+  }, []);
+
   return (
     <div ref={ref} className={className} aria-hidden="true">
       <Canvas
-        dpr={[1, 1.75]}
-        frameloop={visible ? "always" : "never"}
+        dpr={modesto ? [1, 1.25] : [1, 1.5]}
+        frameloop={!visible ? "never" : tapado ? "demand" : "always"}
         camera={{ position: camara, fov }}
-        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        gl={{ antialias: !modesto, alpha: true, powerPreference: "high-performance" }}
       >
         <ambientLight intensity={0.35} />
         <directionalLight position={[4, 6, 5]} intensity={2.2} color="#ffe2bd" />

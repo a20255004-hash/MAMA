@@ -55,11 +55,14 @@
     linear-gradient(180deg, #fff2d4 0%, #fcf3dd 52%, #eef3dc 100%);
 }
 
-/* El video va como luz suave y desenfocado (las fotos de origen son pequeñas: así no se nota el pixelado). */
+/*
+ * El video va como luz suave y desenfocado (las fotos de origen son pequeñas: así no se nota el pixelado).
+ * El desenfoque, la saturación y el brillo ya vienen "cocidos" en fondo-suave.mp4: aplicarlos con un filtro CSS
+ * obligaba a la tarjeta gráfica a desenfocar una pantalla entera en cada cuadro del video.
+ */
 .historia__video {
   opacity: 0.24;
-  filter: blur(10px) saturate(1.3) brightness(1.08);
-  transform: scale(1.08);
+  filter: none;
   -webkit-mask-image: radial-gradient(ellipse 85% 75% at 66% 46%, #000 18%, transparent 80%);
   mask-image: radial-gradient(ellipse 85% 75% at 66% 46%, #000 18%, transparent 80%);
 }

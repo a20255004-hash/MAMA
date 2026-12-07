@@ -4,7 +4,9 @@
  *   apps/web/public/video/proposito.mp4  (sección "Nuestro propósito", 1920×1080, sin sonido)
  *   apps/web/public/video/fondo.mp4      (fondo del inicio en bucle, 2K: 2560×1440)
  *   apps/web/public/video/fondo-sd.mp4   (el mismo fondo en 1280×720 para celulares y conexiones lentas)
- *   apps/web/public/video/fondo.jpg      (imagen fija mientras carga el video / con "menos movimiento")
+ *   apps/web/public/video/fondo-suave.mp4 (640×360 ya desenfocado: el que carga la web; 350 KB)
+ *   apps/web/public/video/fondo-suave.jpg (su primer cuadro: imagen fija mientras carga / con "menos movimiento")
+ *   apps/web/public/video/fondo.jpg      (primer cuadro del fondo 2K, calidad alta; ya no lo usa la web)
  *   apps/web/public/video/proposito.jpg  (portada del video)
  *
  * Los textos del video "Nuestro propósito" NO se queman en la imagen: la página los pone encima,
@@ -116,4 +118,18 @@ console.log("fondo-sd.mp4 (720p)");
 // 3) Imágenes fijas (primer cuadro del fondo y un cuadro del propósito), en calidad alta.
 execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", join(salida, "fondo.mp4"), "-frames:v", "1", "-vf", "scale=1920:-2:flags=lanczos", "-q:v", "2", join(salida, "fondo.jpg")], { stdio: "inherit" });
 execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-ss", "1.2", "-i", join(salida, "proposito.mp4"), "-frames:v", "1", "-q:v", "2", join(salida, "proposito.jpg")], { stdio: "inherit" });
+// 4) Fondo "suave" para la web: 640×360, ya desenfocado y con color realzado. En la página se ve al 24 % de opacidad, así que
+//    más resolución solo gastaría internet y batería; el desenfoque cocido aquí evita un filtro CSS que pesa mucho en cada cuadro.
+execFileSync(
+  "ffmpeg",
+  [
+    "-y", "-loglevel", "error", "-i", join(salida, "fondo-sd.mp4"),
+    "-vf", "scale=640:360:flags=lanczos,gblur=sigma=4.7,eq=saturation=1.3:brightness=0.03,format=yuv420p",
+    "-c:v", "libx264", "-preset", "slow", "-crf", "30", "-r", "24", "-an", "-movflags", "+faststart",
+    join(salida, "fondo-suave.mp4"),
+  ],
+  { stdio: "inherit" },
+);
+execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", join(salida, "fondo-suave.mp4"), "-frames:v", "1", "-q:v", "4", join(salida, "fondo-suave.jpg")], { stdio: "inherit" });
+console.log("fondo-suave.mp4 y fondo-suave.jpg (los que usa la web)");
 console.log("listo");

@@ -9,29 +9,38 @@ import { iniciarSonido, reproducir } from "@/lib/sonido";
 const CLAVE_VISTA = "illari:bienvenida";
 const CLAVE_VISITA = "illari:visita";
 
-/** Sol grande de fondo: disco amarillo con dos tamaños de rayos, muy suaves. */
+/**
+ * Sol grande de fondo: un disco amarillo quieto y, detrás, dos tamaños de rayos que giran despacio
+ * sobre el mismo centro. Los rayos van en su propia capa (un `div` que gira) y no dentro del SVG:
+ * girar un grupo SVG con `transform-origin` hacía que los rayos dieran la vuelta alrededor de otro
+ * punto y se corrieran hacia la derecha, y además obligaba a redibujar todo el sol en cada cuadro.
+ */
 function SolDeFondo() {
   const rayos = Array.from({ length: 16 }, (_, i) => i);
   return (
-    <svg viewBox="-100 -100 200 200" aria-hidden="true" focusable="false" className="bienvenida__sol-svg">
-      <g className="bienvenida__rayos">
-        {rayos.map((i) => (
-          <rect
-            key={i}
-            x="-2.4"
-            y={i % 2 ? -96 : -90}
-            width="4.8"
-            height={i % 2 ? 22 : 30}
-            rx="2.4"
-            fill="var(--sol-rayo)"
-            opacity={i % 2 ? 0.28 : 0.4}
-            transform={`rotate(${i * 22.5})`}
-          />
-        ))}
-      </g>
-      <circle r="58" fill="var(--sol)" opacity="0.92" />
-      <circle r="58" fill="none" stroke="var(--sol-rayo)" strokeOpacity="0.25" strokeWidth="1.5" />
-    </svg>
+    <>
+      <div className="bienvenida__rayos" aria-hidden="true">
+        <svg viewBox="-100 -100 200 200" focusable="false" className="bienvenida__sol-svg">
+          {rayos.map((i) => (
+            <rect
+              key={i}
+              x="-2.4"
+              y={i % 2 ? -96 : -90}
+              width="4.8"
+              height={i % 2 ? 22 : 30}
+              rx="2.4"
+              fill="var(--sol-rayo)"
+              opacity={i % 2 ? 0.28 : 0.4}
+              transform={`rotate(${i * 22.5})`}
+            />
+          ))}
+        </svg>
+      </div>
+      <svg viewBox="-100 -100 200 200" aria-hidden="true" focusable="false" className="bienvenida__sol-svg">
+        <circle r="58" fill="var(--sol)" opacity="0.92" />
+        <circle r="58" fill="none" stroke="var(--sol-rayo)" strokeOpacity="0.25" strokeWidth="1.5" />
+      </svg>
+    </>
   );
 }
 

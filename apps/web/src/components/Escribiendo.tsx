@@ -6,7 +6,8 @@ import { useEffect, useRef, useState, type ElementType } from "react";
 /** La bienvenida avisa con este evento cuando se cierra; el texto no se escribe detrás de ella. */
 export const EVENTO_BIENVENIDA_CERRADA = "illari:bienvenida-cerrada";
 
-function bienvenidaAbierta(): boolean {
+/** ¿Está la bienvenida tapando la página? Mientras lo esté, lo de atrás no necesita moverse ni descargarse. */
+export function bienvenidaAbierta(): boolean {
   return Boolean(document.querySelector(".bienvenida")) && document.documentElement.dataset.bienvenida !== "vista";
 }
 
