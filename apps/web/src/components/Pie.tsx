@@ -46,7 +46,7 @@ export function Pie() {
               <a href="#pedir">Hacer mi pedido</a>
             </li>
             <li>
-              <a href="app/">Mi cuenta (app)</a>
+              <a href="app/">Entrar a mi cuenta (app de clientes)</a>
             </li>
             <li>
               <a href={enlaceWhatsApp("Hola, quiero hacer una consulta.")} target="_blank" rel="noopener noreferrer">
@@ -89,6 +89,7 @@ export function Pie() {
         <span>
           {MARCA.mercado}, {MARCA.ciudad}, Perú
         </span>
+        <a href="central/">Equipo Illari: entrar a {MARCA.nombrePanel}</a>
         <span>© {new Date().getFullYear()} {MARCA.nombre}</span>
       </p>
     </footer>

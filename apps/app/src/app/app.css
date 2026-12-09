@@ -383,3 +383,19 @@
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
+
+/* Lo que recordamos de ti */
+.recuerdos {
+  display: grid;
+  gap: var(--e-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recuerdos li {
+  padding: var(--e-3) var(--e-4);
+  border-radius: var(--r-medio);
+  background: var(--calida);
+  overflow-wrap: anywhere;
+}

@@ -42,6 +42,9 @@ export function Cabecera() {
         </nav>
         <div className="cabecera__lado">
           <Sonido />
+          <a className="boton boton--borde boton--chico cabecera__entrar" href="app/">
+            Mi cuenta
+          </a>
           <a className="boton boton--accion boton--chico cabecera__pedir" href="#pedir">
             Pedir
           </a>
@@ -82,6 +85,9 @@ export function Cabecera() {
             </ul>
             <a className="boton boton--accion boton--grande" href="#pedir" onClick={() => setAbierto(false)}>
               Quiero mi compra
+            </a>
+            <a className="boton boton--borde boton--grande" href="app/">
+              Ya soy cliente: entrar a mi cuenta
             </a>
           </motion.nav>
         )}

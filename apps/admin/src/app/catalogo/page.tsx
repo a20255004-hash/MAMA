@@ -2,16 +2,19 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { activarProducto, catalogoCompleto, crearProducto, mensajeDeError, type Categoria, type Producto } from "@illari/db";
+import { emojiDeProducto, fotoDeCategoria } from "@illari/ui";
 import { Cabeza, Cargando, ErrorAviso } from "@/componentes/Comunes";
 import { SoloAdmin } from "@/componentes/Guardia";
 
 const UNIDADES = ["kg", "unidad", "docena", "atado", "litro", "bolsa"];
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 function Catalogo() {
   const [cat, setCat] = useState<{ categorias: Categoria[]; productos: Producto[] } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [nuevo, setNuevo] = useState({ categoriaId: "", nombre: "", unidad: "kg" });
   const [ocupado, setOcupado] = useState(false);
+  const [busca, setBusca] = useState("");
 
   const cargar = useCallback(async () => {
     try {
@@ -60,7 +63,7 @@ function Catalogo() {
       <Cabeza titulo="Catálogo" />
       <p className="aviso">
         Es solo una lista de ayuda para que los clientes escojan rápido: Illari no guarda existencias ni precios fijos. Los
-        precios se ponen en cada cotización, con los del día.
+        precios se ponen en cada cotización, con los del día. «Ocultar» quita un producto de lo que ve el cliente, sin borrarlo.
       </p>
       <ErrorAviso mensaje={error} />
 
@@ -95,32 +98,46 @@ function Catalogo() {
         </button>
       </form>
 
+      <div className="campo">
+        <label htmlFor="busca">Buscar un producto</label>
+        <input id="busca" type="search" value={busca} placeholder="Palta, arroz, pollo…" onChange={(e) => setBusca(e.target.value)} />
+      </div>
+
       {cat.categorias.map((c) => {
-        const productos = cat.productos.filter((p) => p.categoria_id === c.id);
+        const q = busca.trim().toLowerCase();
+        const productos = cat.productos.filter((p) => p.categoria_id === c.id && (!q || p.nombre.toLowerCase().includes(q)));
+        if (q && productos.length === 0) return null;
+        const foto = fotoDeCategoria(c.nombre, BASE);
+        const activos = productos.filter((p) => p.activo).length;
         return (
-          <section key={c.id} className="apilado apilado--chico" aria-labelledby={`c-${c.id}`}>
-            <h2 id={`c-${c.id}`} className="t-titulo">
-              {c.nombre}
-            </h2>
+          <section key={c.id} className="cat-seccion" aria-labelledby={`c-${c.id}`}>
+            <header className="cat-banner" style={foto ? { backgroundImage: `url(${foto})` } : undefined}>
+              <div className="cat-banner__texto">
+                <h2 id={`c-${c.id}`} className="t-titulo">
+                  {c.nombre}
+                </h2>
+                <p className="t-meta">
+                  {activos} de {productos.length} a la vista del cliente
+                </p>
+              </div>
+            </header>
             {productos.length === 0 ? (
               <p className="t-suave">Sin productos.</p>
             ) : (
-              <div className="panel">
-                <ul className="filas">
-                  {productos.map((p) => (
-                    <li key={p.id}>
-                      <div className="fila-flex fila-flex--entre">
-                        <span style={{ opacity: p.activo ? 1 : 0.55 }}>
-                          {p.nombre} <span className="t-meta">· por {p.unidad_defecto}</span>
-                        </span>
-                        <button type="button" className="enlace" onClick={() => void alternar(p)}>
-                          {p.activo ? "Ocultar" : "Mostrar"}
-                        </button>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <ul className="cat-rejilla">
+                {productos.map((p) => (
+                  <li key={p.id} className={`cat-prod${p.activo ? "" : " cat-prod--oculto"}`}>
+                    <span className="cat-prod__emoji" aria-hidden="true">
+                      {emojiDeProducto(p.nombre, c.nombre)}
+                    </span>
+                    <span className="cat-prod__nombre">{p.nombre}</span>
+                    <span className="t-meta">por {p.unidad_defecto}</span>
+                    <button type="button" className="enlace" onClick={() => void alternar(p)}>
+                      {p.activo ? "Ocultar" : "Mostrar"}
+                    </button>
+                  </li>
+                ))}
+              </ul>
             )}
           </section>
         );

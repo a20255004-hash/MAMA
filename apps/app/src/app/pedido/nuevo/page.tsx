@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
-import { Illa } from "@illari/ui";
+import { emojiDeProducto, Illa } from "@illari/ui";
 import {
   agregarDireccion,
   catalogo,
@@ -66,6 +66,22 @@ export default function NuevoPedido() {
   const [agregandoDir, setAgregandoDir] = useState(false);
   const [paquetes, setPaquetes] = useState<Paquete[]>([]);
   const [paqueteId, setPaqueteId] = useState("");
+
+  // Si la persona viene de "Repetir mi pedido" o "Lo que sueles pedir", la lista ya llega armada.
+  useEffect(() => {
+    try {
+      const guardado = sessionStorage.getItem("illari:repetir");
+      if (!guardado) return;
+      sessionStorage.removeItem("illari:repetir");
+      const lista = JSON.parse(guardado) as ItemNuevo[];
+      if (!Array.isArray(lista) || lista.length === 0) return;
+      setModalidad("lista");
+      setItems(lista.map((i) => ({ ...i, clave: crypto.randomUUID() })));
+      setPaso(1);
+    } catch {
+      /* lista dañada o sin almacenamiento: se empieza de cero */
+    }
+  }, []);
 
   useEffect(() => {
     let vivo = true;
@@ -306,7 +322,7 @@ export default function NuevoPedido() {
                 <div className="chips" role="group" aria-label="Productos">
                   {productosVisibles.map((p) => (
                     <button key={p.id} type="button" className="chip" onClick={() => agregarProducto(p)}>
-                      + {p.nombre}
+                      <span aria-hidden="true">{emojiDeProducto(p.nombre)} </span>+ {p.nombre}
                     </button>
                   ))}
                 </div>

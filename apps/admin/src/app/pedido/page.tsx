@@ -43,6 +43,7 @@ import {
 import { Cargando, ErrorAviso, EtiquetaEstado, Vacio, enlaceCliente, urlDeLaApp } from "@/componentes/Comunes";
 import { SoloAdmin } from "@/componentes/Guardia";
 import { useSesion } from "@/componentes/Sesion";
+import { descargarPdf, descargarWord, type DatosCotizacion } from "@/lib/cotizacion";
 
 type Fila = {
   clave: string;
@@ -122,6 +123,7 @@ function Detalle() {
   const [reps, setReps] = useState<Perfil[]>([]);
   const [casa, setCasa] = useState<{ caseros: CaseroHogar[]; preferencias: PreferenciaHogar[] } | null>(null);
   const [formEntrega, setFormEntrega] = useState({ repartidorId: "", ventana: "" });
+  const [generando, setGenerando] = useState(false);
 
   const cargar = useCallback(async () => {
     if (!id) return setD(null);
@@ -316,6 +318,48 @@ function Detalle() {
       : `Hola ${hogar?.nombre.split(" ")[0] ?? ""}, te escribimos de Illari por tu pedido #${pedido.numero}.`,
   );
 
+  // Lo que lleva el documento de la cotización: lo que se está editando ahora, o lo ya enviado.
+  const hayDocumento = (editable ? filas.length : items.length) > 0 && (editable || cotVigente !== null);
+  const datosDoc: DatosCotizacion = {
+    numero: pedido.numero,
+    version: cotVigente?.version ?? null,
+    fecha: fechaCorta(cotVigente?.enviada_en ?? new Date().toISOString()),
+    cliente: hogar?.nombre ?? "",
+    celular: hogar?.celular ?? null,
+    modalidad: NOMBRE_MODALIDAD[pedido.modalidad],
+    recepcion: NOMBRE_RECEPCION[pedido.recepcion],
+    filas: editable
+      ? filas.map((f) => ({
+          descripcion: f.descripcion.trim() || "Producto",
+          cantidad: numero(f.cantidad) || 0,
+          unidad: f.unidad,
+          precio: f.precio.trim() === "" ? null : numero(f.precio),
+          nota: [f.preferencia, f.casero].filter(Boolean).join(" · "),
+        }))
+      : items.map((i) => ({
+          descripcion: i.descripcion,
+          cantidad: i.cantidad,
+          unidad: i.unidad,
+          precio: i.precio_unit_estimado,
+          nota: [i.preferencia, i.casero].filter(Boolean).join(" · "),
+        })),
+    servicio: editable ? numero(servicio || "0") || 0 : (cotVigente?.tarifa_servicio ?? 0),
+    delivery: editable ? numero(delivery || "0") || 0 : (cotVigente?.tarifa_delivery ?? 0),
+    tolerancia: editable ? numero(tolerancia || "10") || 0 : (cotVigente?.tolerancia_pct ?? 10),
+  };
+
+  async function bajarPdf() {
+    setGenerando(true);
+    setError(null);
+    try {
+      await descargarPdf(datosDoc);
+    } catch (e) {
+      setError(mensajeDeError(e));
+    } finally {
+      setGenerando(false);
+    }
+  }
+
   function sugerirMonto(tipo: TipoMovimiento): string {
     if (tipo === "compra_productos") return totalReal > 0 ? String(totalReal) : "";
     if (tipo === "ingreso_servicio") return cotVigente && cotVigente.tarifa_servicio > 0 ? String(cotVigente.tarifa_servicio) : "";
@@ -482,6 +526,22 @@ function Detalle() {
               <h2 id="h-cot" className="t-titulo">
                 {pedido.estado === "cotizado" ? "Cotización enviada" : "Cotizar"}
               </h2>
+              <details className="ayuda">
+                <summary>¿Qué es cotizar y para qué sirve?</summary>
+                <ol>
+                  <li>Arriba, en <strong>Productos</strong>, pon el precio estimado de cada cosa (con los precios del día).</li>
+                  <li>Aquí abajo escribe cuánto cobras por tu <strong>servicio</strong> y por el <strong>delivery</strong>.</li>
+                  <li>
+                    Toca <strong>«Enviar cotización al cliente»</strong>: guarda la lista y el cliente la ve en su app, con el
+                    total estimado, para <strong>aprobarla</strong>. Hasta que la apruebe no se compra nada.
+                  </li>
+                  <li>
+                    Si quieres mandársela por otro medio, bájala en <strong>PDF</strong> o en <strong>Word</strong> (más abajo) y
+                    pásala por WhatsApp.
+                  </li>
+                </ol>
+                <p className="t-meta">El adelanto y la forma de pago se coordinan con el cliente por WhatsApp o llamada.</p>
+              </details>
               {cotVigente && pedido.estado === "cotizado" && (
                 <p className="aviso">
                   Versión {cotVigente.version}: productos {soles(cotVigente.total_productos_estimado)}, servicio {soles(cotVigente.tarifa_servicio)}, delivery{" "}
@@ -518,7 +578,7 @@ function Detalle() {
               </div>
               <div className="fila-flex">
                 <button type="button" className="boton boton--accion" disabled={ocupado} onClick={() => void cotizar(pedido.id)}>
-                  {pedido.estado === "cotizado" ? "Enviar nueva versión" : "Guardar y enviar cotización"}
+                  {pedido.estado === "cotizado" ? "Enviar nueva versión al cliente" : "Enviar cotización al cliente"}
                 </button>
                 {pedido.estado === "cotizado" && wsp && (
                   <a className="boton boton--suave" href={wsp} target="_blank" rel="noopener noreferrer">
@@ -529,6 +589,27 @@ function Detalle() {
               <p className="t-meta">
                 Aquí no se publican condiciones de pago: el adelanto y la forma de pago se coordinan con el cliente por WhatsApp o llamada.
               </p>
+            </section>
+          )}
+
+          {/* Documento de la cotización ----------------------------------------------- */}
+          {hayDocumento && (
+            <section className="panel apilado" aria-labelledby="h-doc">
+              <h2 id="h-doc" className="t-titulo">
+                Cotización para llevar
+              </h2>
+              <p className="t-suave">
+                Un documento ordenado, con el logo de Illari, listo para mandarle al cliente por WhatsApp o imprimir.
+                {editable ? " Toma lo que ves ahora en la lista y en los costos." : ""}
+              </p>
+              <div className="fila-flex">
+                <button type="button" className="boton boton--accion" disabled={generando} onClick={() => void bajarPdf()}>
+                  {generando ? "Preparando…" : "Descargar PDF"}
+                </button>
+                <button type="button" className="boton boton--borde" onClick={() => descargarWord(datosDoc)}>
+                  Descargar Word
+                </button>
+              </div>
             </section>
           )}
 

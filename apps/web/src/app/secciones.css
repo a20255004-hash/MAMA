@@ -107,6 +107,17 @@
   }
 }
 
+/* «Mi cuenta» (entrada de los clientes a la app): en el celular vive dentro del menú, para que la cabecera no se apriete. */
+.cabecera__entrar {
+  display: none;
+}
+
+@media (min-width: 40rem) {
+  .cabecera__entrar {
+    display: inline-flex;
+  }
+}
+
 .menu-movil {
   position: fixed;
   inset: 4rem 0 0;

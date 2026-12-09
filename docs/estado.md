@@ -75,8 +75,16 @@
 - **Tipografía**: mayúsculas solo en los titulares de la portada y las palabras gigantes; el resto en minúsculas.
 - **Illa rediseñada**: sin el "temblor de lápiz" (era lo que la hacía ver mal dibujada); proporciones limpias, ojos grandes con brillo, trenzas con lazos, manos abiertas y un solcito en el mandil. Cambia en la web, en la app y en el panel (comparten el dibujo).
 
+## Séptima tanda: memoria, guía y cotización descargable
+
+- **Web:** botón «Mi cuenta» en la cabecera (y en el menú del celular) y enlace «Equipo Illari: entrar a Illari Central» al final del pie.
+- **Illari Central:** guía de bienvenida con Illa (se abre sola la primera vez por persona, según su rol, y siempre se puede volver a abrir con «Ver la guía»); cada sección del menú dice para qué sirve; la cotización trae una ayuda «¿Qué es cotizar?» y se descarga en PDF o Word (`apps/admin/src/lib/cotizacion.ts`, usa `jspdf`). Los botones ahora se llaman «Enviar cotización al cliente».
+- **Catálogo con imágenes:** banner con foto real del mercado por categoría, dibujito por producto y buscador (`packages/ui/src/productos.ts`). Todavía no se pueden subir fotos propias de cada producto: requiere Supabase Storage y una migración (`imagen_url`).
+- **App de clientes (memoria de Illari):** «Repetir mi pedido», «Lo que sueles pedir» (se arma solo con lo que la persona ya pidió, función `misHabitos` en `@illari/db`), «Lo que recordamos de ti» (preferencias y caseros) y frases de Illa que cambian según lo que la persona suele pedir. No hay favoritos propios todavía.
+
 ## Todavía no existe (se hará por fases)
 
+- Favoritos reales (corazón en un producto), pedidos que se repiten cada semana, chat con la compradora, calificación del servicio, avisos al celular y seguimiento de la entrega en vivo.
 - Reportes y gráficos (ventas, ganancia por mes, clientes frecuentes) y cajas por compradora.
 - Varias ciudades: la base ya está preparada (todo lleva `ciudad_id`), falta la pantalla para abrir una ciudad nueva.
 - Desactivar a una persona del equipo (hoy solo se cambia su rol).
