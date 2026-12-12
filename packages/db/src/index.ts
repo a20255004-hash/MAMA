@@ -7,3 +7,4 @@ export * from "./auth";
 export * from "./clientes";
 export * from "./central";
 export * from "./extras";
+export * from "./crm";

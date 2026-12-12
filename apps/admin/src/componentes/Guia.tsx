@@ -127,6 +127,10 @@ const PASOS: Paso[] = [
     cuerpo: () => (
       <ul className="guia__lista">
         <li>
+          <strong>Clientes:</strong> cada casa con sus pedidos, lo que más pide y tus notas. Sirve para saber a quién
+          escribirle de nuevo.
+        </li>
+        <li>
           <strong>Catálogo:</strong> los productos con su foto, para elegir rápido.
         </li>
         <li>

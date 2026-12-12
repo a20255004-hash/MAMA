@@ -14,6 +14,7 @@ type Enlace = { href: string; texto: string; ayuda: string; roles: Rol[] };
 const ENLACES: Enlace[] = [
   { href: "/", texto: "Hoy", ayuda: "Lo nuevo y lo que está en marcha", roles: ["administrador"] },
   { href: "/pedidos/", texto: "Pedidos", ayuda: "Todos los pedidos y sus cotizaciones", roles: ["administrador"] },
+  { href: "/clientes/", texto: "Clientes", ayuda: "Quién compra, qué pide y cómo cuidarle", roles: ["administrador"] },
   { href: "/comprar/", texto: "Comprar", ayuda: "Modo mercado, para el celular", roles: ["administrador", "compradora"] },
   { href: "/entregas/", texto: "Entregas", ayuda: "Quién lleva qué, y cuándo", roles: ["administrador", "repartidor"] },
   { href: "/caja/", texto: "Caja", ayuda: "Lo que es de clientes y lo que ganas", roles: ["administrador"] },

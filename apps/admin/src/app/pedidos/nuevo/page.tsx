@@ -83,6 +83,12 @@ function Anotar() {
     };
   }, [celular, perfil.ciudad_id]);
 
+  // Si se llega desde la ficha de un cliente, su celular ya viene escrito.
+  useEffect(() => {
+    const previo = new URLSearchParams(window.location.search).get("celular");
+    if (previo) setDatos((d) => ({ ...d, celular: normalizarCelular(previo) }));
+  }, []);
+
   function cambiar(cambio: Partial<Datos>) {
     setDatos((d) => ({ ...d, ...cambio }));
     setErrores((e) => {

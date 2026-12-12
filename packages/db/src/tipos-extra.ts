@@ -1,4 +1,46 @@
-import type { EstadoPedido, Recepcion, Sustitucion } from "./tipos";
+import type { Direccion, EstadoPedido, Hogar, Modalidad, Recepcion, Sustitucion } from "./tipos";
+
+/** Cómo está cada cliente según sus compras. Las reglas viven en `segmentoDe` (crm.ts). */
+export type SegmentoCliente = "nuevo" | "regular" | "frecuente" | "dormido";
+
+export type ClienteCrm = {
+  hogar: Hogar;
+  etiquetas: string[];
+  /** Pedidos que no se cancelaron. */
+  pedidos: number;
+  /** Pedidos ya entregados o cerrados. */
+  terminados: number;
+  enMarcha: number;
+  ultimoPedido: string | null;
+  /** Lo que el servicio le dejó al negocio: servicio + delivery. El dinero de productos no cuenta. */
+  ingreso: number;
+  segmento: SegmentoCliente;
+};
+
+export type EtiquetaHogar = { id: string; hogar_id: string; etiqueta: string };
+export type NotaHogar = { id: string; hogar_id: string; autor_id: string | null; texto: string; creado_en: string };
+
+export type PedidoDeCliente = {
+  id: string;
+  numero: number;
+  estado: EstadoPedido;
+  modalidad: Modalidad;
+  recepcion: Recepcion;
+  creado_en: string;
+  productos: number;
+};
+
+export type ProductoFrecuente = { descripcion: string; veces: number; unidad: string; preferencia: string; ultima: string };
+
+export type FichaCliente = {
+  hogar: Hogar;
+  direcciones: Direccion[];
+  etiquetas: EtiquetaHogar[];
+  notas: (NotaHogar & { autor: string })[];
+  pedidos: PedidoDeCliente[];
+  frecuentes: ProductoFrecuente[];
+  ingreso: number;
+};
 
 export type EstadoEntrega = "pendiente" | "en_camino" | "entregada" | "fallida";
 

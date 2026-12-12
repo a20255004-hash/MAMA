@@ -82,10 +82,19 @@
 - **Catálogo con imágenes:** banner con foto real del mercado por categoría, dibujito por producto y buscador (`packages/ui/src/productos.ts`). Todavía no se pueden subir fotos propias de cada producto: requiere Supabase Storage y una migración (`imagen_url`).
 - **App de clientes (memoria de Illari):** «Repetir mi pedido», «Lo que sueles pedir» (se arma solo con lo que la persona ya pidió, función `misHabitos` en `@illari/db`), «Lo que recordamos de ti» (preferencias y caseros) y frases de Illa que cambian según lo que la persona suele pedir. No hay favoritos propios todavía.
 
+## Octava tanda: Clientes (el CRM de Illari Central)
+
+- **Clientes** (`/central/clientes/`, solo administración): todas las casas con sus pedidos terminados, los que están en marcha, el último pedido y lo que dejaron (servicio + delivery; el dinero de productos no cuenta como ingreso). Buscador por nombre, celular o etiqueta, orden y filtros con conteo.
+- **Cómo va cada cliente** (reglas a la vista al pasar el cursor, en `packages/db/src/crm.ts`): *Por estrenar* (ningún pedido terminado), *Regular* (menos de 3 terminados), *Frecuente* (3 o más y pidió en los últimos 45 días), *Por reactivar* (ya compró y lleva más de 45 días sin pedir). Los umbrales son constantes (`PEDIDOS_PARA_FRECUENTE`, `DIAS_PARA_REACTIVAR`): se ajustan en un solo lugar.
+- **Ficha del cliente** (`/central/cliente/?id=…`): datos, historial de pedidos, **Lo que más pide** (un papelito a mano armado con sus compras reales), etiquetas, notas del equipo (solo las ve la administración), direcciones, preferencias y caseros. Botón de WhatsApp con el saludo ya escrito (para quien está por reactivar, uno distinto; sin ofertas inventadas) y «Anotar pedido» con el celular ya puesto.
+- **Base de datos** (migración `0006_clientes_crm.sql`, ya aplicada): `etiquetas_hogar` y `notas_hogar`, con seguridad por filas solo para la administración de la misma ciudad. Viven aparte de `hogares` a propósito: el cliente puede editar su propia casa y no debe poder ver ni cambiar lo que el equipo anota de él. Probado: una cuenta sin rol de administración ve 0 notas y 0 etiquetas.
+- **Límite conocido:** los números se calculan en el navegador con las primeras 1000 casas y 5000 pedidos. Para el tamaño actual sobra; si el negocio crece mucho, conviene pasar el cálculo a una vista SQL.
+
 ## Todavía no existe (se hará por fases)
 
 - Favoritos reales (corazón en un producto), pedidos que se repiten cada semana, chat con la compradora, calificación del servicio, avisos al celular y seguimiento de la entrega en vivo.
-- Reportes y gráficos (ventas, ganancia por mes, clientes frecuentes) y cajas por compradora.
+- Reportes y gráficos (ventas, ganancia por mes) y cajas por compradora. Los clientes frecuentes ya se ven en *Clientes*.
+- Editar los datos de un cliente (nombre, celular, personas) desde su ficha en Central: hoy solo los edita él en la app.
 - Varias ciudades: la base ya está preparada (todo lleva `ciudad_id`), falta la pantalla para abrir una ciudad nueva.
 - Desactivar a una persona del equipo (hoy solo se cambia su rol).
 - Términos y condiciones: necesitan tus datos legales y tu aprobación.

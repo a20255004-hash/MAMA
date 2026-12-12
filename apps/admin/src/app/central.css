@@ -785,3 +785,488 @@
   font-weight: 600;
   overflow-wrap: anywhere;
 }
+
+/* Clientes (CRM) --------------------------------------------------------------------- */
+
+.chip__cuenta {
+  margin-left: 0.2rem;
+  padding: 0 0.45rem;
+  border-radius: var(--r-pastilla);
+  background: var(--fresca);
+  font-size: var(--t-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.chip[aria-pressed="true"] .chip__cuenta {
+  background: #fff;
+}
+
+.chip--chico {
+  min-height: 2rem;
+  padding: 0.15rem 0.75rem;
+  font-size: var(--t-sec);
+}
+
+.chip:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* Cómo va cada cliente: el color solo ayuda; el texto dice lo mismo */
+.seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.15rem 0.7rem;
+  border-radius: var(--r-pastilla);
+  background: var(--calida);
+  color: var(--tinta);
+  font-size: var(--t-meta);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: help;
+}
+
+.seg::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+.seg--frecuente {
+  background: var(--tarjeta-a);
+}
+.seg--regular {
+  background: var(--fresca);
+}
+.seg--dormido {
+  background: var(--tarjeta-d);
+}
+
+.mini-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+}
+
+.mini-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.05rem 0.55rem;
+  border: 1px solid var(--linea);
+  border-radius: var(--r-pastilla);
+  background: #fff;
+  color: var(--tinta-suave);
+  font-size: var(--t-meta);
+}
+
+.mini-etiqueta--grande {
+  padding: 0.15rem 0.3rem 0.15rem 0.8rem;
+  color: var(--tinta);
+  font-size: var(--t-sec);
+}
+
+.mini-etiqueta button {
+  min-width: 1.75rem;
+  min-height: 1.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--tinta-suave);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mini-etiqueta button:hover:not(:disabled) {
+  background: var(--calida);
+  color: var(--tinta);
+}
+
+/* La tabla: toda la fila abre la ficha, y "Ver ficha" lo dice sin necesidad de pasar el cursor */
+.clientes-fila {
+  position: relative;
+  transition: background-color var(--m-150) var(--entra);
+}
+
+.clientes-fila:hover,
+.clientes-fila:focus-within {
+  background: var(--calida);
+}
+
+.clientes-tabla td {
+  vertical-align: middle;
+}
+
+.clientes-nombre {
+  display: block;
+  color: var(--tinta);
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.clientes-nombre::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.clientes-nombre:focus-visible {
+  outline: var(--foco);
+  outline-offset: -2px;
+}
+
+.clientes-marcha {
+  color: var(--accion-osc);
+  font-size: var(--t-meta);
+  font-weight: 600;
+}
+
+.clientes-tabla td.clientes-ir {
+  color: var(--accion-osc);
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.clientes-vacio {
+  display: grid;
+  justify-items: center;
+  gap: var(--e-2);
+  padding: var(--e-6) var(--e-4);
+  text-align: center;
+}
+
+.vacio.vacio--chico {
+  justify-items: start;
+  padding: var(--e-5);
+  text-align: left;
+  gap: var(--e-2);
+}
+
+.vacio--chico p {
+  margin: 0;
+}
+
+@media (max-width: 719px) {
+  .clientes-tabla thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .clientes-tabla,
+  .clientes-tabla tbody {
+    display: block;
+  }
+
+  .clientes-tabla tr.clientes-fila {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--e-2) var(--e-3);
+    padding: var(--e-3) var(--e-4);
+    border-top: 1px solid var(--linea);
+  }
+
+  .clientes-tabla tr.clientes-fila:first-child {
+    border-top: 0;
+  }
+
+  .clientes-tabla td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .clientes-tabla td[data-celda="cliente"] {
+    grid-column: 1 / 3;
+  }
+
+  .clientes-tabla td[data-celda="segmento"] {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .clientes-tabla td[data-etiqueta] {
+    text-align: left;
+  }
+
+  .clientes-tabla td[data-etiqueta]::before {
+    content: attr(data-etiqueta);
+    display: block;
+    color: var(--tinta-suave);
+    font-size: var(--t-meta);
+  }
+
+  .clientes-tabla td.clientes-ir {
+    grid-column: 1 / -1;
+    font-size: var(--t-meta);
+  }
+}
+
+/* La ficha de un cliente */
+.ficha__cabeza {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--e-4) var(--e-5);
+  align-items: center;
+}
+
+.ficha__acciones {
+  grid-column: 1 / -1;
+}
+
+.ficha__inicial {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: var(--amanecer);
+  color: var(--tinta);
+  font-family: var(--f-titulo);
+  font-size: var(--t-xl);
+  font-weight: 600;
+}
+
+.ficha__quien {
+  display: grid;
+  gap: var(--e-1);
+  min-width: 0;
+}
+
+.ficha__quien h1 {
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+  overflow-wrap: anywhere;
+}
+
+.ficha__inicial {
+  align-self: start;
+}
+
+.ficha__segmento {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-2) var(--e-3);
+  margin: var(--e-1) 0 0;
+}
+
+/* Cuatro datos de un vistazo, separados por una línea fina de 1px */
+.ficha__cifras {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  border: 1px solid var(--linea);
+  border-radius: var(--r-medio);
+  background: var(--linea);
+  overflow: hidden;
+}
+
+.ficha__cifras > div {
+  display: grid;
+  align-content: start;
+  gap: 0.1rem;
+  padding: var(--e-3) var(--e-4);
+  background: #fff;
+}
+
+.ficha__cifras dt {
+  color: var(--tinta-suave);
+  font-size: var(--t-meta);
+}
+
+.ficha__cifras dd {
+  margin: 0;
+  font-family: var(--f-titulo);
+  font-size: var(--t-xl);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.ficha__cifras dd.t-meta {
+  font-family: var(--f-texto);
+  font-size: var(--t-meta);
+  font-weight: 400;
+}
+
+.ficha__cifras dd.ficha__cifra-texto {
+  font-size: var(--t-lg);
+  padding-top: 0.2rem;
+}
+
+.ficha__cuerpo {
+  display: grid;
+  gap: var(--e-6);
+  align-items: start;
+}
+
+/* Lo que más pide: un papelito escrito a mano, como el de "Arma tu lista" en la web */
+.papelito {
+  position: relative;
+  margin: 0;
+  padding: var(--e-4) var(--e-5) var(--e-3) 3.4rem;
+  list-style: none;
+  border-radius: var(--r-chico);
+  background: #fffdf3;
+  box-shadow: var(--sombra);
+  font-family: var(--f-mano);
+  font-size: 1.5rem;
+  transform: rotate(-0.35deg);
+}
+
+.papelito::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 2.5rem;
+  width: 1px;
+  background: rgb(199 64 12 / 0.35);
+}
+
+.papelito::after {
+  content: "";
+  position: absolute;
+  top: -0.6rem;
+  left: 50%;
+  width: 5.5rem;
+  height: 1.3rem;
+  background: rgb(255 224 138 / 0.85);
+  transform: translateX(-50%) rotate(1.5deg);
+}
+
+.papelito li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--e-3);
+  padding-block: 0.1rem;
+  border-bottom: 1px solid rgb(20 53 42 / 0.14);
+  line-height: 1.8;
+}
+
+.papelito li:last-child {
+  border-bottom: 0;
+}
+
+.papelito__nombre {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.papelito__veces {
+  color: var(--accion-osc);
+  font-weight: 700;
+}
+
+.papelito__nota {
+  flex-basis: 100%;
+  margin-top: -0.4rem;
+  color: var(--tinta-suave);
+  font-size: 1.2rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.ficha__etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ficha__linea {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--e-2);
+  align-items: end;
+}
+
+.ficha__notas {
+  display: grid;
+  gap: var(--e-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ficha__notas li {
+  padding: var(--e-3) var(--e-4);
+  border-radius: var(--r-medio);
+  background: var(--calida);
+}
+
+.ficha__notas p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.ficha__datos {
+  display: grid;
+  gap: var(--e-3);
+  margin: 0;
+}
+
+.ficha__datos dt {
+  color: var(--tinta-suave);
+  font-size: var(--t-meta);
+}
+
+.ficha__datos dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.ficha__lista {
+  display: grid;
+  gap: var(--e-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ficha__lista li {
+  display: grid;
+  gap: 0.1rem;
+  overflow-wrap: anywhere;
+}
+
+.ficha__subtitulo {
+  margin: var(--e-2) 0 0;
+  font-weight: 600;
+}
+
+@media (min-width: 720px) {
+  .ficha__cifras {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .ficha__cabeza {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .ficha__acciones {
+    grid-column: auto;
+  }
+}
+
+@media (min-width: 1000px) {
+  .ficha__cuerpo {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+}
